@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+
+{% block content %}  
+<h2>Patient Dashboard</h2>
+<p>Welcome, {{ patient_in_focus.username }}!</p>
+
+
+
+<a href="{{ url_for('patients.edit_profile', patient_username=patient_in_focus.username) }}">Edit Profile</a><br>
+<a href="{{ url_for('patients.patient_history', patient_username=patient_in_focus.username) }}">History</a><br>
+<a href="{{ url_for('auth.logout') }}">Logout</a><br>
+
+Patient Data 
+<br> Full Name : {{ patient_in_focus.full_name }} <br>
+<br> Email : {{ patient_in_focus.email }} <br>
+<br> Age : {{ patient_in_focus.age }} <br>
+<br> Gender : {{ patient_in_focus.gender }} <br>
+<br> Contact : {{ patient_in_focus.contact }} <br>
+<br> Address : {{ patient_in_focus.address }} <br>
+<br> Description : {{ patient_in_focus.description }} <br>
+
+
+
+
+
+
+
+
+<p> all Department </p>
+<table border="1">
+    <thead>
+        <tr>
+           
+           
+        </tr>
+    </thead>
+    <tbody>
+        {% for department in departments %}
+        <tr>
+            <td>{{ department.name }}</td>
+            <td> <a href="{{ url_for('patients.view_department', department_id=department.id) }}"> View Details </a> </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+
+<p> All Doctors </p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Doctor Name</th>
+            <th>Department</th>
+            <th>View Department</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for doctor in all_doctors %}
+        <tr>
+            <td>{{ doctor.full_name }}</td>
+            <td>{{ doctor.department_name }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+
+
+
+
+<p> Upcoming Appointments </p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Doctor</th>
+            <th>Appointment Slot</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in appointments %}
+        <tr>
+            <td>{{ appointment.doctor_username }}</td>
+            <td>{{ (appointment.appointment_timeslot) }}</td>
+            <td>{{ appointment.status }}</td>
+            <td> <a href="{{ url_for('patients.cancel_appointment', appointment_id=appointment.id) }}"> Cancel Appointment </a> </td>   
+            
+
+        </tr>
+        {% endfor %}
+    </tbody>
+
+
+
+
+
+{% endblock %}

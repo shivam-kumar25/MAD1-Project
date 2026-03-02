@@ -1,0 +1,61 @@
+{% extends "base.html" %}   
+
+
+{% block title %}Update Patient Medical History{% endblock %}
+
+{% block content %}  
+
+  <h2>Update Patient Medical History</h2>
+  
+  <p><strong>Patient Name:</strong> {{ patient.full_name }}</p>
+  <p><strong>Department:</strong> {{ patient.department if patient.department else "N/A" }}</p>
+
+  <form method="post" action="{{ url_for('doctor.update_patient_history', patient_username=patient.username , doctor_username=doctor.username)     }}">
+    
+    <div>
+      <!-- Visit Type -->
+      <div>
+        <label for="visit_type"><strong>Visit Type:</strong></label>
+        <input type="text" id="visit_type" name="visit_type" placeholder="Enter visit type" >
+      </div>
+
+      <!-- Test Done -->
+      <div>
+        <label for="test_done"><strong>Test Done:</strong></label>
+        <input type="text" id="test_done" name="test_done" placeholder="Enter test done" >
+      </div>
+    </div>
+
+   
+      <!-- Diagnosis -->
+      <div>
+        <label for="diagnosis"><strong>Diagnosis:</strong></label>
+        <textarea id="diagnosis" name="diagnosis" placeholder="Enter diagnosis" rows="4" ></textarea>
+      
+
+      <!-- Medicines -->
+       <div>
+         <label for="medicines"><strong>Medicines:</strong></label>
+         <textarea id="medicines" name="medicines" placeholder="Enter medicines prescribed" rows="4" ></textarea>      
+
+      <!-- -->
+    </div>
+
+    <!-- Note -->
+    
+      <label for="note"><strong>Note:</strong></label>
+      <textarea id="note" name="note" placeholder="Enter note details" rows="4" ></textarea>
+   
+    <!-- Note for Students -->
+    <p >
+      <strong>Note:</strong> Students can add/remove fields based on what they want to show as patient's history
+    </p>
+
+    <!-- Submit Button -->
+      <button type="submit" >Save</button>
+  </form>
+
+
+
+{% endblock %}
+

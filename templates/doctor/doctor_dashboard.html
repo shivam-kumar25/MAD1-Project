@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Welcome (doctor {{ doctor.full_name }})</h1>
+
+
+
+<p> upcoming appointments</p>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Patient Name</th>
+            <th>Appointment Date</th>
+            <th>Appointment Time</th>
+            <th>Patient's Medical History</th>
+            <th> Update Patient's Medical Records</th>
+            <th> Action</th>    
+
+
+        </tr>
+    </thead>
+    <tbody>
+        {% for appointment in upcoming_appointments %}
+        <tr>
+            <td>{{ appointment.patient_username }}</td>
+            <td>{{ appointment.appointment_date }}</td>
+            <td>{{ appointment.appointment_timeslot }}</td>
+            <td><a href="{{ url_for('patients.patient_history', patient_username=appointment.patient_username, doctor_username=doctor_username) }}">View History</a></td>
+            <td><a href="{{ url_for('doctor.update_patient_history', doctor_username=doctor_username, patient_username=appointment.patient_username) }}">Update Records</a></td>
+            <td>
+                <a href="{{ url_for('doctor.mark_appointment_completed', appointment_id=appointment.id) }}">Mark as Completed</a> |
+                <a href="{{ url_for('doctor.mark_appointment_cancelled', appointment_id=appointment.id) }}">Cancel Appointment</a>
+            </td>
+
+
+
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+
+
+
+
+<p> assigned patients</p>  
+<p> {{ assigned_patients|length }} patients assigned </p>   
+<p> {{ assigned_patients }} </p>
+<table border="1">
+    <thead>
+        <tr>
+            <th>Patient Name</th>
+            <th>Contact</th>
+            <th>View Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for patient in assigned_patients %}
+        <tr>
+            <td>{{ patient.full_name }}</td>
+            <td>{{ patient.contact }}</td>
+            <td><a href="{{ url_for('patients.patient_history', patient_username=patient.username , doctor_username=doctor.username) }}">View History</a></td>
+        </tr>
+        {% endfor %}
+    </tbody> 
+</table>
+
+
+<p> Manage Availability</p> 
+<span> <a href="{{ url_for('doctor.check_availability', doctor_username=doctor.username) }}">Check Availability</a> </span> |
+
+<span> <a href="{{ url_for('doctor.edit_availability', doctor_username=doctor.username) }}">Edit Availability</a> </span>
+
+
+{% endblock %}
+
+
+
+
+
+

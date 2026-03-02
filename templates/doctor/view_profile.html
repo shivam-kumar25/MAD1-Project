@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %} Doctor Profile {% endblock %}
+
+
+
+{% block content %}
+
+<h2>Doctor Profile</h2>
+<p>Full Name: {{ doctor.full_name }}</p>
+<p>Email: {{ doctor.email }}</p>
+<p>Specialization: {{ doctor.specialization }}</p>
+<p>Experience: {{ doctor.experience }} years</p>
+
+
+
+
+
+
+<a href="{{ url_for('doctor.check_availability', doctor_username=doctor.username , method='POST') }}"> check availability  </a>
+
+{% if current_user.role == 'doctor' %}
+<a href="{{ url_for('doctor.doctor_dashboard') }}">go back</a>
+{% elif current_user.role == 'admin' %}
+<a href="{{ url_for('admin.admin_dashboard') }}">go back</a>
+{% elif current_user.role == 'patient' %}
+<a href="{{ url_for('patients.patient_dashboard', patient_username=current_user.username) }}">go back</a>
+{% endif %}
+
+
+{% endblock %}

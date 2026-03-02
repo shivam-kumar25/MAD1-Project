@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %} Book Appointment {% endblock %}
+
+{% block content %}
+<h2>Book Appointment with Dr. {{ doctor.full_name }}</h2>
+
+<form method="post" action="{{ url_for('patients.book_appointment_confirm', doctor_username=doctor.username) }}">
+       <label for="slot">Slot Selected </label>
+       <input type="text" id="selected_slot" name="selected_slot" value="{{ selected_slot }}" readonly>
+
+       <label for="reason">Reason for Visit:</label>
+       <input type="text" id="reason" name="reason" required>
+
+
+
+    <P> make payment </P>
+
+    <button type="submit">Book Appointment</button>
+</form>
+
+{% endblock %}

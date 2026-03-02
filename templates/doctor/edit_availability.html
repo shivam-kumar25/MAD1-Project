@@ -1,0 +1,458 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Edit Availability for Dr. {{ doctor.name }}</h2>
+
+  <form method="post"  action="{{ url_for('doctor.edit_availability', doctor_username=doctor.username) }}">
+
+       <table border="1">
+       <th> Day and Date </th>
+       <th colspan="8"> Availability </th>
+       <tr>
+              <td> Monday, </td> 
+
+              {% if "mon_9_10" in booked_slots %}
+                     <td style="color:orange;" >   9-10am i am already booked <input type="checkbox" name="availability" value="mon_9_10" disabled> </td>
+              {% elif "mon_9_10" not in availability %}  
+                     <td style="color:red;" >   9-10am i am not available <input type="checkbox" name="availability" value="mon_9_10"> </td>
+              {% elif "mon_9_10" in availability %}
+                     <td style="color:green;" >   9-10am i am available <input type="checkbox" name="availability" value="mon_9_10" {% if "mon_9_10" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "mon_10_11" in booked_slots %}
+                     <td style="color:orange;" >   10-11am i am already booked <input type="checkbox" name="availability" value="mon_10_11" disabled> </td>   
+              {% elif "mon_10_11" not in availability %}  
+                     <td style="color:red;" >   10-11am i am not available <input type="checkbox" name="availability" value="mon_10_11"> </td>
+              {% elif "mon_10_11" in availability %}
+                     <td style="color:green;" >   10-11am i am available <input type="checkbox" name="availability" value="mon_10_11" {% if "mon_10_11" in availability %} checked {% endif %}> </td>   
+              {% endif %}
+
+              {% if "mon_11_12" in booked_slots %}
+                     <td style="color:orange;" >   11-12am i am already booked <input type="checkbox" name="availability" value="mon_11_12" disabled> </td>
+              {% elif "mon_11_12" not in availability %}  
+                     <td style="color:red;" >   11-12am i am not available <input type="checkbox" name="availability" value="mon_11_12"> </td>
+              {% elif "mon_11_12" in availability %}
+                     <td style="color:green;" >   11-12am i am available <input type="checkbox" name="availability" value="mon_11_12" {% if "mon_11_12" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "mon_12_1" in booked_slots %}
+                     <td style="color:orange;" >   12-1pm i am already booked <input type="checkbox" name="availability" value="mon_12_1" disabled> </td>
+              {% elif "mon_12_1" not in availability %}  
+                     <td style="color:red;" >   12-1pm i am not available <input type="checkbox" name="availability" value="mon_12_1"> </td>
+              {% elif "mon_12_1" in availability %}
+                     <td style="color:green;" >   12-1pm i am available <input type="checkbox" name="availability" value="mon_12_1" {% if "mon_12_1" in availability %} checked {% endif %}> </td>
+              {% endif %}
+ 
+              <td> 1-2pm break </td>
+
+              {% if "mon_2_3" in booked_slots %}
+                     <td style="color:orange;" >   2-3pm i am already booked <input type="checkbox" name="availability" value="mon_2_3" disabled> </td>  
+              {% elif "mon_2_3" not in availability %}  
+                     <td style="color:red;" >   2-3pm i am not available <input type="checkbox" name="availability" value="mon_2_3"> </td>
+              {% elif "mon_2_3" in availability %}
+                     <td style="color:green;" >   2-3pm i am available <input type="checkbox" name="availability" value="mon_2_3" {% if "mon_2_3" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "mon_3_4" in booked_slots %}
+                     <td style="color:orange;" >   3-4pm i am already booked <input type="checkbox" name="availability" value="mon_3_4" disabled> </td>
+              {% elif "mon_3_4" not in availability %}  
+                     <td style="color:red;" >   3-4pm i am not available <input type="checkbox" name="availability" value="mon_3_4"> </td>
+              {% elif "mon_3_4" in availability %}
+                     <td style="color:green;" >   3-4pm i am available <input type="checkbox" name="availability" value="mon_3_4" {% if "mon_3_4" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "mon_4_5" in booked_slots %}
+                     <td style="color:orange;" >   4-5pm i am already booked <input type="checkbox" name="availability" value="mon_4_5" disabled> </td>   
+              {% elif "mon_4_5" not in availability %}  
+                     <td style="color:red;" >   4-5pm i am not available <input type="checkbox" name="availability" value="mon_4_5"> </td>
+              {% elif "mon_4_5" in availability %}
+                     <td style="color:green;" >   4-5pm i am available <input type="checkbox" name="availability" value="mon_4_5" {% if "mon_4_5" in availability %} checked {% endif %}> </td>
+              {% endif %}
+       </tr>
+
+       <tr>
+              <td> Tuesday, </td>
+
+              {% if "tue_9_10" in booked_slots %}
+                     <td style="color:orange;" >   9-10am i am already booked <input type="checkbox" name="availability" value="tue_9_10" disabled> </td>
+              {% elif "tue_9_10" not in availability %}  
+                     <td style="color:red;" >   9-10am i am not available <input type="checkbox" name="availability" value="tue_9_10"> </td>
+              {% elif "tue_9_10" in availability %}
+                     <td style="color:green;" >   9-10am i am available <input type="checkbox" name="availability" value="tue_9_10" {% if "tue_9_10" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "tue_10_11" in booked_slots %}
+                     <td style="color:orange;" >   10-11am i am already booked <input type="checkbox" name="availability" value="tue_10_11" disabled> </td>
+              {% elif "tue_10_11" not in availability %}  
+                     <td style="color:red;" >   10-11am i am not available <input type="checkbox" name="availability" value="tue_10_11"> </td>
+              {% elif "tue_10_11" in availability %}
+                     <td style="color:green;" >   10-11am i am available <input type="checkbox" name="availability" value="tue_10_11" {% if "tue_10_11" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "tue_11_12" in booked_slots %}
+                     <td style="color:orange;" >   11-12am i am already booked <input type="checkbox" name="availability" value="tue_11_12" disabled> </td>
+              {% elif "tue_11_12" not in availability %}  
+                     <td style="color:red;" >   11-12am i am not available <input type="checkbox" name="availability" value="tue_11_12"> </td>
+              {% elif "tue_11_12" in availability %}
+                     <td style="color:green;" >   11-12am i am available <input type="checkbox" name="availability" value="tue_11_12" {% if "tue_11_12" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "tue_12_1" in booked_slots %}
+                     <td style="color:orange;" >   12-1pm i am already booked <input type="checkbox" name="availability" value="tue_12_1" disabled> </td>
+              {% elif "tue_12_1" not in availability %}  
+                     <td style="color:red;" >   12-1pm i am not available <input type="checkbox" name="availability" value="tue_12_1"> </td>
+              {% elif "tue_12_1" in availability %}
+                     <td style="color:green;" >   12-1pm i am available <input type="checkbox" name="availability" value="tue_12_1" {% if "tue_12_1" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "tue_2_3" in booked_slots %}
+                     <td style="color:orange;" >   2-3pm i am already booked <input type="checkbox" name="availability" value="tue_2_3" disabled> </td>
+              {% elif "tue_2_3" not in availability %}  
+                     <td style="color:red;" >   2-3pm i am not available <input type="checkbox" name="availability" value="tue_2_3"> </td>
+              {% elif "tue_2_3" in availability %}
+                     <td style="color:green;" >   2-3pm i am available <input type="checkbox" name="availability" value="tue_2_3" {% if "tue_2_3" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "tue_3_4" in booked_slots %}
+                     <td style="color:orange;" >   3-4pm i am already booked <input type="checkbox" name="availability" value="tue_3_4" disabled> </td>
+              {% elif "tue_3_4" not in availability %}  
+                     <td style="color:red;" >   3-4pm i am not available <input type="checkbox" name="availability" value="tue_3_4"> </td>
+              {% elif "tue_3_4" in availability %}
+                     <td style="color:green;" >   3-4pm i am available <input type="checkbox" name="availability" value="tue_3_4" {% if "tue_3_4" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "tue_4_5" in booked_slots %}
+                     <td style="color:orange;" >   4-5pm i am already booked <input type="checkbox" name="availability" value="tue_4_5" disabled> </td>
+              {% elif "tue_4_5" not in availability %}  
+                     <td style="color:red;" >   4-5pm i am not available <input type="checkbox" name="availability" value="tue_4_5"> </td>
+              {% elif "tue_4_5" in availability %}
+                     <td style="color:green;" >   4-5pm i am available <input type="checkbox" name="availability" value="tue_4_5" {% if "tue_4_5" in availability %} checked {% endif %}> </td>
+              {% endif %}
+       </tr>
+
+       <tr>
+              <td> Wednesday, </td>
+
+              {% if "wed_9_10" in booked_slots %}
+                     <td style="color:orange;" >   9-10am i am already booked <input type="checkbox" name="availability" value="wed_9_10" disabled> </td>
+              {% elif "wed_9_10" not in availability %}  
+                     <td style="color:red;" >   9-10am i am not available <input type="checkbox" name="availability" value="wed_9_10"> </td>
+              {% elif "wed_9_10" in availability %}
+                     <td style="color:green;" >   9-10am i am available <input type="checkbox" name="availability" value="wed_9_10" {% if "wed_9_10" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "wed_10_11" in booked_slots %}
+                     <td style="color:orange;" >   10-11am i am already booked <input type="checkbox" name="availability" value="wed_10_11" disabled> </td>
+              {% elif "wed_10_11" not in availability %}  
+                     <td style="color:red;" >   10-11am i am not available <input type="checkbox" name="availability" value="wed_10_11"> </td>
+              {% elif "wed_10_11" in availability %}
+                     <td style="color:green;" >   10-11am i am available <input type="checkbox" name="availability" value="wed_10_11" {% if "wed_10_11" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "wed_11_12" in booked_slots %}
+                     <td style="color:orange;" >   11-12am i am already booked <input type="checkbox" name="availability" value="wed_11_12" disabled> </td>
+              {% elif "wed_11_12" not in availability %}  
+                     <td style="color:red;" >   11-12am i am not available <input type="checkbox" name="availability" value="wed_11_12"> </td>
+              {% elif "wed_11_12" in availability %}
+                     <td style="color:green;" >   11-12am i am available <input type="checkbox" name="availability" value="wed_11_12" {% if "wed_11_12" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "wed_12_1" in booked_slots %}
+                     <td style="color:orange;" >   12-1pm i am already booked <input type="checkbox" name="availability" value="wed_12_1" disabled> </td>
+              {% elif "wed_12_1" not in availability %}  
+                     <td style="color:red;" >   12-1pm i am not available <input type="checkbox" name="availability" value="wed_12_1"> </td>
+              {% elif "wed_12_1" in availability %}
+                     <td style="color:green;" >   12-1pm i am available <input type="checkbox" name="availability" value="wed_12_1" {% if "wed_12_1" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "wed_2_3" in booked_slots %}
+                     <td style="color:orange;" >   2-3pm i am already booked <input type="checkbox" name="availability" value="wed_2_3" disabled> </td>
+              {% elif "wed_2_3" not in availability %}  
+                     <td style="color:red;" >   2-3pm i am not available <input type="checkbox" name="availability" value="wed_2_3"> </td>
+              {% elif "wed_2_3" in availability %}
+                     <td style="color:green;" >   2-3pm i am available <input type="checkbox" name="availability" value="wed_2_3" {% if "wed_2_3" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "wed_3_4" in booked_slots %}
+                     <td style="color:orange;" >   3-4pm i am already booked <input type="checkbox" name="availability" value="wed_3_4" disabled> </td>
+              {% elif "wed_3_4" not in availability %}  
+                     <td style="color:red;" >   3-4pm i am not available <input type="checkbox" name="availability" value="wed_3_4"> </td>
+              {% elif "wed_3_4" in availability %}
+                     <td style="color:green;" >   3-4pm i am available <input type="checkbox" name="availability" value="wed_3_4" {% if "wed_3_4" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "wed_4_5" in booked_slots %}
+                     <td style="color:orange;" >   4-5pm i am already booked <input type="checkbox" name="availability" value="wed_4_5" disabled> </td>
+              {% elif "wed_4_5" not in availability %}  
+                     <td style="color:red;" >   4-5pm i am not available <input type="checkbox" name="availability" value="wed_4_5"> </td>
+              {% elif "wed_4_5" in availability %}
+                     <td style="color:green;" >   4-5pm i am available <input type="checkbox" name="availability" value="wed_4_5" {% if "wed_4_5" in availability %} checked {% endif %}> </td>
+              {% endif %}
+       </tr>
+
+       <tr>
+              <td> Thursday, </td>
+
+              {% if "thu_9_10" in booked_slots %}
+                     <td style="color:orange;" >   9-10am i am already booked <input type="checkbox" name="availability" value="thu_9_10" disabled> </td>
+              {% elif "thu_9_10" not in availability %}  
+                     <td style="color:red;" >   9-10am i am not available <input type="checkbox" name="availability" value="thu_9_10"> </td>
+              {% elif "thu_9_10" in availability %}
+                     <td style="color:green;" >   9-10am i am available <input type="checkbox" name="availability" value="thu_9_10" {% if "thu_9_10" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "thu_10_11" in booked_slots %}
+                     <td style="color:orange;" >   10-11am i am already booked <input type="checkbox" name="availability" value="thu_10_11" disabled> </td>
+              {% elif "thu_10_11" not in availability %}  
+                     <td style="color:red;" >   10-11am i am not available <input type="checkbox" name="availability" value="thu_10_11"> </td>
+              {% elif "thu_10_11" in availability %}
+                     <td style="color:green;" >   10-11am i am available <input type="checkbox" name="availability" value="thu_10_11" {% if "thu_10_11" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "thu_11_12" in booked_slots %}
+                     <td style="color:orange;" >   11-12am i am already booked <input type="checkbox" name="availability" value="thu_11_12" disabled> </td>
+              {% elif "thu_11_12" not in availability %}  
+                     <td style="color:red;" >   11-12am i am not available <input type="checkbox" name="availability" value="thu_11_12"> </td>
+              {% elif "thu_11_12" in availability %}
+                     <td style="color:green;" >   11-12am i am available <input type="checkbox" name="availability" value="thu_11_12" {% if "thu_11_12" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "thu_12_1" in booked_slots %}
+                     <td style="color:orange;" >   12-1pm i am already booked <input type="checkbox" name="availability" value="thu_12_1" disabled> </td>
+              {% elif "thu_12_1" not in availability %}  
+                     <td style="color:red;" >   12-1pm i am not available <input type="checkbox" name="availability" value="thu_12_1"> </td>
+              {% elif "thu_12_1" in availability %}
+                     <td style="color:green;" >   12-1pm i am available <input type="checkbox" name="availability" value="thu_12_1" {% if "thu_12_1" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "thu_2_3" in booked_slots %}
+                     <td style="color:orange;" >   2-3pm i am already booked <input type="checkbox" name="availability" value="thu_2_3" disabled> </td>
+              {% elif "thu_2_3" not in availability %}  
+                     <td style="color:red;" >   2-3pm i am not available <input type="checkbox" name="availability" value="thu_2_3"> </td>
+              {% elif "thu_2_3" in availability %}
+                     <td style="color:green;" >   2-3pm i am available <input type="checkbox" name="availability" value="thu_2_3" {% if "thu_2_3" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "thu_3_4" in booked_slots %}
+                     <td style="color:orange;" >   3-4pm i am already booked <input type="checkbox" name="availability" value="thu_3_4" disabled> </td>
+              {% elif "thu_3_4" not in availability %}  
+                     <td style="color:red;" >   3-4pm i am not available <input type="checkbox" name="availability" value="thu_3_4"> </td>
+              {% elif "thu_3_4" in availability %}
+                     <td style="color:green;" >   3-4pm i am available <input type="checkbox" name="availability" value="thu_3_4" {% if "thu_3_4" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "thu_4_5" in booked_slots %}
+                     <td style="color:orange;" >   4-5pm i am already booked <input type="checkbox" name="availability" value="thu_4_5" disabled> </td>
+              {% elif "thu_4_5" not in availability %}  
+                     <td style="color:red;" >   4-5pm i am not available <input type="checkbox" name="availability" value="thu_4_5"> </td>
+              {% elif "thu_4_5" in availability %}
+                     <td style="color:green;" >   4-5pm i am available <input type="checkbox" name="availability" value="thu_4_5" {% if "thu_4_5" in availability %} checked {% endif %}> </td>
+              {% endif %}
+       </tr>
+
+       <tr>
+              <td> Friday, </td>
+
+              {% if "fri_9_10" in booked_slots %}
+                     <td style="color:orange;" >   9-10am i am already booked <input type="checkbox" name="availability" value="fri_9_10" disabled> </td>
+              {% elif "fri_9_10" not in availability %}  
+                     <td style="color:red;" >   9-10am i am not available <input type="checkbox" name="availability" value="fri_9_10"> </td>
+              {% elif "fri_9_10" in availability %}
+                     <td style="color:green;" >   9-10am i am available <input type="checkbox" name="availability" value="fri_9_10" {% if "fri_9_10" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "fri_10_11" in booked_slots %}
+                     <td style="color:orange;" >   10-11am i am already booked <input type="checkbox" name="availability" value="fri_10_11" disabled> </td>
+              {% elif "fri_10_11" not in availability %}  
+                     <td style="color:red;" >   10-11am i am not available <input type="checkbox" name="availability" value="fri_10_11"> </td>
+              {% elif "fri_10_11" in availability %}
+                     <td style="color:green;" >   10-11am i am available <input type="checkbox" name="availability" value="fri_10_11" {% if "fri_10_11" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "fri_11_12" in booked_slots %}
+                     <td style="color:orange;" >   11-12am i am already booked <input type="checkbox" name="availability" value="fri_11_12" disabled> </td>
+              {% elif "fri_11_12" not in availability %}  
+                     <td style="color:red;" >   11-12am i am not available <input type="checkbox" name="availability" value="fri_11_12"> </td>
+              {% elif "fri_11_12" in availability %}
+                     <td style="color:green;" >   11-12am i am available <input type="checkbox" name="availability" value="fri_11_12" {% if "fri_11_12" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "fri_12_1" in booked_slots %}
+                     <td style="color:orange;" >   12-1pm i am already booked <input type="checkbox" name="availability" value="fri_12_1" disabled> </td>
+              {% elif "fri_12_1" not in availability %}  
+                     <td style="color:red;" >   12-1pm i am not available <input type="checkbox" name="availability" value="fri_12_1"> </td>
+              {% elif "fri_12_1" in availability %}
+                     <td style="color:green;" >   12-1pm i am available <input type="checkbox" name="availability" value="fri_12_1" {% if "fri_12_1" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "fri_2_3" in booked_slots %}
+                     <td style="color:orange;" >   2-3pm i am already booked <input type="checkbox" name="availability" value="fri_2_3" disabled> </td>
+              {% elif "fri_2_3" not in availability %}  
+                     <td style="color:red;" >   2-3pm i am not available <input type="checkbox" name="availability" value="fri_2_3"> </td>
+              {% elif "fri_2_3" in availability %}
+                     <td style="color:green;" >   2-3pm i am available <input type="checkbox" name="availability" value="fri_2_3" {% if "fri_2_3" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "fri_3_4" in booked_slots %}
+                     <td style="color:orange;" >   3-4pm i am already booked <input type="checkbox" name="availability" value="fri_3_4" disabled> </td>
+              {% elif "fri_3_4" not in availability %}  
+                     <td style="color:red;" >   3-4pm i am not available <input type="checkbox" name="availability" value="fri_3_4"> </td>
+              {% elif "fri_3_4" in availability %}
+                     <td style="color:green;" >   3-4pm i am available <input type="checkbox" name="availability" value="fri_3_4" {% if "fri_3_4" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "fri_4_5" in booked_slots %}
+                     <td style="color:orange;" >   4-5pm i am already booked <input type="checkbox" name="availability" value="fri_4_5" disabled> </td>
+              {% elif "fri_4_5" not in availability %}  
+                     <td style="color:red;" >   4-5pm i am not available <input type="checkbox" name="availability" value="fri_4_5"> </td>
+              {% elif "fri_4_5" in availability %}
+                     <td style="color:green;" >   4-5pm i am available <input type="checkbox" name="availability" value="fri_4_5" {% if "fri_4_5" in availability %} checked {% endif %}> </td>
+              {% endif %}
+       </tr>
+
+       <tr>
+              <td> Saturday, </td>
+
+              {% if "sat_9_10" in booked_slots %}
+                     <td style="color:orange;" >   9-10am i am already booked <input type="checkbox" name="availability" value="sat_9_10" disabled> </td>
+              {% elif "sat_9_10" not in availability %}  
+                     <td style="color:red;" >   9-10am i am not available <input type="checkbox" name="availability" value="sat_9_10"> </td>
+              {% elif "sat_9_10" in availability %}
+                     <td style="color:green;" >   9-10am i am available <input type="checkbox" name="availability" value="sat_9_10" {% if "sat_9_10" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "sat_10_11" in booked_slots %}
+                     <td style="color:orange;" >   10-11am i am already booked <input type="checkbox" name="availability" value="sat_10_11" disabled> </td>
+              {% elif "sat_10_11" not in availability %}  
+                     <td style="color:red;" >   10-11am i am not available <input type="checkbox" name="availability" value="sat_10_11"> </td>
+              {% elif "sat_10_11" in availability %}
+                     <td style="color:green;" >   10-11am i am available <input type="checkbox" name="availability" value="sat_10_11" {% if "sat_10_11" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "sat_11_12" in booked_slots %}
+                     <td style="color:orange;" >   11-12am i am already booked <input type="checkbox" name="availability" value="sat_11_12" disabled> </td>
+              {% elif "sat_11_12" not in availability %}  
+                     <td style="color:red;" >   11-12am i am not available <input type="checkbox" name="availability" value="sat_11_12"> </td>
+              {% elif "sat_11_12" in availability %}
+                     <td style="color:green;" >   11-12am i am available <input type="checkbox" name="availability" value="sat_11_12" {% if "sat_11_12" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "sat_12_1" in booked_slots %}
+                     <td style="color:orange;" >   12-1pm i am already booked <input type="checkbox" name="availability" value="sat_12_1" disabled> </td>
+              {% elif "sat_12_1" not in availability %}  
+                     <td style="color:red;" >   12-1pm i am not available <input type="checkbox" name="availability" value="sat_12_1"> </td>
+              {% elif "sat_12_1" in availability %}
+                     <td style="color:green;" >   12-1pm i am available <input type="checkbox" name="availability" value="sat_12_1" {% if "sat_12_1" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "sat_2_3" in booked_slots %}
+                     <td style="color:orange;" >   2-3pm i am already booked <input type="checkbox" name="availability" value="sat_2_3" disabled> </td>
+              {% elif "sat_2_3" not in availability %}  
+                     <td style="color:red;" >   2-3pm i am not available <input type="checkbox" name="availability" value="sat_2_3"> </td>
+              {% elif "sat_2_3" in availability %}
+                     <td style="color:green;" >   2-3pm i am available <input type="checkbox" name="availability" value="sat_2_3" {% if "sat_2_3" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "sat_3_4" in booked_slots %}
+                     <td style="color:orange;" >   3-4pm i am already booked <input type="checkbox" name="availability" value="sat_3_4" disabled> </td>
+              {% elif "sat_3_4" not in availability %}  
+                     <td style="color:red;" >   3-4pm i am not available <input type="checkbox" name="availability" value="sat_3_4"> </td>
+              {% elif "sat_3_4" in availability %}
+                     <td style="color:green;" >   3-4pm i am available <input type="checkbox" name="availability" value="sat_3_4" {% if "sat_3_4" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "sat_4_5" in booked_slots %}
+                     <td style="color:orange;" >   4-5pm i am already booked <input type="checkbox" name="availability" value="sat_4_5" disabled> </td>
+              {% elif "sat_4_5" not in availability %}  
+                     <td style="color:red;" >   4-5pm i am not available <input type="checkbox" name="availability" value="sat_4_5"> </td>
+              {% elif "sat_4_5" in availability %}
+                     <td style="color:green;" >   4-5pm i am available <input type="checkbox" name="availability" value="sat_4_5" {% if "sat_4_5" in availability %} checked {% endif %}> </td>
+              {% endif %}
+       </tr>
+
+       <tr>
+              <td> Sunday, </td>
+
+              {% if "sun_9_10" in booked_slots %}
+                     <td style="color:orange;" >   9-10am i am already booked <input type="checkbox" name="availability" value="sun_9_10" disabled> </td>
+              {% elif "sun_9_10" not in availability %}  
+                     <td style="color:red;" >   9-10am i am not available <input type="checkbox" name="availability" value="sun_9_10"> </td>
+              {% elif "sun_9_10" in availability %}
+                     <td style="color:green;" >   9-10am i am available <input type="checkbox" name="availability" value="sun_9_10" {% if "sun_9_10" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "sun_10_11" in booked_slots %}
+                     <td style="color:orange;" >   10-11am i am already booked <input type="checkbox" name="availability" value="sun_10_11" disabled> </td>
+              {% elif "sun_10_11" not in availability %}  
+                     <td style="color:red;" >   10-11am i am not available <input type="checkbox" name="availability" value="sun_10_11"> </td>
+              {% elif "sun_10_11" in availability %}
+                     <td style="color:green;" >   10-11am i am available <input type="checkbox" name="availability" value="sun_10_11" {% if "sun_10_11" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "sun_11_12" in booked_slots %}
+                     <td style="color:orange;" >   11-12am i am already booked <input type="checkbox" name="availability" value="sun_11_12" disabled> </td>
+              {% elif "sun_11_12" not in availability %}  
+                     <td style="color:red;" >   11-12am i am not available <input type="checkbox" name="availability" value="sun_11_12"> </td>
+              {% elif "sun_11_12" in availability %}
+                     <td style="color:green;" >   11-12am i am available <input type="checkbox" name="availability" value="sun_11_12" {% if "sun_11_12" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "sun_12_1" in booked_slots %}
+                     <td style="color:orange;" >   12-1pm i am already booked <input type="checkbox" name="availability" value="sun_12_1" disabled> </td>
+              {% elif "sun_12_1" not in availability %}  
+                     <td style="color:red;" >   12-1pm i am not available <input type="checkbox" name="availability" value="sun_12_1"> </td>
+              {% elif "sun_12_1" in availability %}
+                     <td style="color:green;" >   12-1pm i am available <input type="checkbox" name="availability" value="sun_12_1" {% if "sun_12_1" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "sun_2_3" in booked_slots %}
+                     <td style="color:orange;" >   2-3pm i am already booked <input type="checkbox" name="availability" value="sun_2_3" disabled> </td>
+              {% elif "sun_2_3" not in availability %}  
+                     <td style="color:red;" >   2-3pm i am not available <input type="checkbox" name="availability" value="sun_2_3"> </td>
+              {% elif "sun_2_3" in availability %}
+                     <td style="color:green;" >   2-3pm i am available <input type="checkbox" name="availability" value="sun_2_3" {% if "sun_2_3" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "sun_3_4" in booked_slots %}
+                     <td style="color:orange;" >   3-4pm i am already booked <input type="checkbox" name="availability" value="sun_3_4" disabled> </td>
+              {% elif "sun_3_4" not in availability %}  
+                     <td style="color:red;" >   3-4pm i am not available <input type="checkbox" name="availability" value="sun_3_4"> </td>
+              {% elif "sun_3_4" in availability %}
+                     <td style="color:green;" >   3-4pm i am available <input type="checkbox" name="availability" value="sun_3_4" {% if "sun_3_4" in availability %} checked {% endif %}> </td>
+              {% endif %}
+
+              {% if "sun_4_5" in booked_slots %}
+                     <td style="color:orange;" >   4-5pm i am already booked <input type="checkbox" name="availability" value="sun_4_5" disabled> </td>
+              {% elif "sun_4_5" not in availability %}  
+                     <td style="color:red;" >   4-5pm i am not available <input type="checkbox" name="availability" value="sun_4_5"> </td>
+              {% elif "sun_4_5" in availability %}
+                     <td style="color:green;" >   4-5pm i am available <input type="checkbox" name="availability" value="sun_4_5" {% if "sun_4_5" in availability %} checked {% endif %}> </td>
+              {% endif %}
+       </tr>
+
+</table>
+
+       <button type="submit">Update Availability</button>
+  </form>
+
+  <a href="{{ url_for('doctor.doctor_dashboard', doctor_username=doctor.username , doctor_id=doctor.id) }}">Back to Dashboard</a>
+
+{% endblock %}
+
+
+
+
+
+

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+# for dictor and for patient 
+{% if current_user.role == "doctor" %}
+
+{% set patient_in_focus = patient %} 
+
+{% elif current_user.role == "patient" %}
+
+{% set patient_in_focus = current_user %} 
+
+{% endif %}
+
+
+{% block title %} Patient History {% endblock %}
+
+{% block content %}  
+
+
+
+
+<h2>Patient History</h2>
+
+
+# Patient data 
+<br> Full Name : {{ patient_in_focus.full_name }} <br>
+<br> Email : {{ patient_in_focus.email }} <br>   
+<br> Age : {{ patient_in_focus.age }} <br>
+<br> Gender : {{ patient_in_focus.gender }} <br>
+
+
+<table border="1">
+    <thead>
+        <tr>
+              <th>Visit Number</th> 
+
+            <th>Doctor name </th>
+            <th>Tests Conducted</th>
+            <th>Notes</th>
+            <th> Treatment </th>
+            <th>Prescriptions</th>
+            <th>Record Date</th>
+        </tr>
+    </thead>
+    <tbody>
+              {% for record in patient_medical_records %}
+              <tr>
+                  <td>{{ loop.index }}</td>
+                  <td>{{ record.doctor_username }}</td>
+                  <td>{{ record.tests_conducted }}</td>
+                  <td>{{ record.notes }}</td>
+                  <td>{{ record.treatment }}</td>
+                  <td>{{ record.prescriptions }}</td>
+                  <td>{{ record.record_date}}</td>
+              </tr>
+              {% endfor %}
+</tbody>
+</table>
+
+
+{% if doctor_username != "" %}
+<a href="{{ url_for('doctor.doctor_dashboard', doctor_username=doctor_username ) }}">Back to Doctor Dashboard</a>
+{% elif current_user.role == "patient" %}
+<a href="{{ url_for('patients.patient_dashboard', patient_username=current_user.username) }}">Back to Patient Dashboard</a>
+{% endif %}
+{% endblock %}

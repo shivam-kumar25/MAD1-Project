@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %} Department Details {% endblock %}
+
+{% block content %}
+
+
+
+
+<h2>Department Details // overview</h2>
+<p> Department Name: {{ department.name }} </p>
+
+<p> Description: {{ department.description }} </p>
+
+
+
+<h2> Doctors in this Department: </h2>
+
+<ul>
+    {% for doctor in doctors %}
+        <li>{{ doctor.username }} - {{ doctor.specialization }}     -  <a href="{{ url_for('doctor.view_profile', doctor_username=doctor.username) }}">view profile</a></li> 
+    {% endfor %}
+</ul>
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{%  extends  "base.html"  %}
+
+
+
+{% block title %}Add Doctor{% endblock %}
+
+{% block content %}
+
+
+<h1>Add Doctor</h1>
+
+
+
+<form method="POST">
+    <label for="username">Username:</label> <p> new doctor username </p>
+    <input type="text" id="username" name="username" required>
+
+    <label for="full_name">Full Name:</label> <p> new doctor full name </p>
+    <input type="text" id="full_name" name="full_name" required>
+
+    <label for="email">Email:</label> <p> new doctor email </p>
+    <input type="email" id="email" name="email" required>
+
+    <label for="password">Password:</label> <p> new doctor password </p>
+    <input type="password" id="password" name="password" required>
+
+    <label for="specialization">Specialization:</label> <p> new doctor specialization </p>
+    <input type="text" id="specialization" name="specialization" required>
+
+    <label for="department_name">Department Name:</label> <p> new doctor department name </p>
+    <input type="text" id="department_name" name="department_name" required>
+
+    <label for="experience">Experience:</label> <p> new doctor experience </p>
+    <input type="text" id="experience" name="experience" required>
+
+    <label for="description">Description:</label> <p> new doctor description </p>
+    <textarea id="description" name="description" required></textarea>
+
+    <input type="submit" value="Add Doctor">
+
+    
+</form>
+
+
+
+
+
+
+{% endblock %}

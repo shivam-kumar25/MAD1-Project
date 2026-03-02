@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       {% block title %}   <title> </title> {% endblock %}
+       <link rel="stylesheet" href="static/global.css">
+       {% block head %}{% endblock %}
+</head>
+
+ 
+
+<body>
+       {% block navbar %}
+
+              {% if current_user.role == 'admin' %}
+              <p> Admin: {{ current_user.username }} | <a href="{{ url_for('auth.logout') }}">Logout</a> </p>
+                     
+
+              {% elif current_user.role == 'doctor' %}
+              <p> Logged in as Dr. {{ current_user.username }} | <a href="{{ url_for('auth.logout') }}">Logout</a> </p>
+              
+                     
+ 
+              {% elif current_user.role == 'patient' %}
+              <p> patient name {{ current_user.username }} | <a href="{{ url_for('auth.logout') }}">Logout</a> </p>
+                     
+
+
+              {% else %}
+                     {# Default navbar for guests #}
+                     <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Login</a></li>
+                     <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.register') }}">Register</a></li> 
+
+              {% endif %}
+       
+       {% endblock %}
+
+
+
+       <header>
+              <h1>Hospital Management System</h1>
+              
+       </header>
+
+
+
+       <!-- Flash Message Handler -->
+       {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                     <div class="flash-messages">
+                            {% for category, message in messages %}
+                                   <div class="alert alert-{{ category }}">{{ message }}</div>
+                            {% endfor %}
+                     </div>
+              {% endif %}
+       {% endwith %} 
+
+       
+
+
+       <main>
+              {% block content %}
+
+
+              {% endblock %}
+       </main>
+
+
+
+
+
+       <footer>
+              <p>&copy; 2024 Hospital Management System</p>
+       </footer>
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

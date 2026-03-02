@@ -1,0 +1,512 @@
+{% extends "base.html" %}
+{% block title %} Check Doctor Availability {% endblock %}
+
+{% block content %}
+<h2>Availability for Dr. {{ doctor.full_name }}</h2>
+
+
+
+
+
+       one week availability schedule calendar view
+<br>
+<p> {{ test }} </p>
+
+<br>
+
+<h3>One Week Availability Schedule</h3>
+
+<p> Green : Available slots <br>
+       Gray : Booked slots <br>
+       Red : Not available slots <br>
+       Break : 1-2pm everyday  <br>
+       you can only select from available slots which are not booked yet
+</p>    
+
+# this will only open for patients
+{% if not current_user.is_authenticated %}
+<form method="post"  action="{{ url_for('patients.book_appointment', doctor_username=doctor.username) }}">
+
+       <table border="1">
+       <th> Day and Date </th>
+       <th colspan="8"> Availability </th>
+       <tr>
+              <td> Monday, </td> 
+
+              <p> {{booked}} </p>
+
+
+              {%  if "mon_9_10" not in availability %}  
+                     <td style="background-color:lightcoral;" >   9-10am not available  </td>
+              {% elif "mon_9_10" in availability and "mon_9_10" not in booked %}
+                     <td style="background-color:lightgreen;" >   9-10am available <input type="radio" name="selected_slot" value="mon_9_10"></td>
+              {% elif "mon_9_10" in booked %}
+                     <td style="background-color:lightgray;" ><input type="radio" name="selected_slot" value="mon_9_10" disabled>   9-10am booked </td>
+              {% endif %}
+
+
+              
+
+              {% if "mon_10_11"  not in  availability %}
+                     <td style="background-color:red;" >   10-11am not available  </td>
+              {% elif "mon_10_11" in availability and "mon_10_11" not in booked %}
+                     <td style="background-color:lightgreen;" >   10-11am available <input type="radio" name="selected_slot" value="mon_10_11"></td>
+              {% elif "mon_10_11" in booked %}
+                     <td style="background-color:lightgray;" >   10-11am booked <input type="radio" name="selected_slot" value="mon_10_11" disabled> </td> 
+              {% endif %}
+
+              {% if "mon_11_12" not in availability %}
+                     <td style="background-color:red;" >   11-12am not available  </td>
+              {% elif "mon_11_12" in availability and "mon_11_12" not in booked %}
+                     <td style="background-color:lightgreen;" >   11-12am available <input type="radio" name="selected_slot" value="mon_11_12"></td>
+              {% elif "mon_11_12" in booked %}
+                     <td style="background-color:lightgray;" >   11-12am booked <input type="radio" name="selected_slot" value="mon_11_12" disabled> </td>
+              {% endif %}
+
+              {% if "mon_12_1" not in availability %}
+                     <td style="background-color:red;" >   12-1pm not available </td>
+              {% elif "mon_12_1" in availability and "mon_12_1" not in booked %}
+                     <td style="background-color:lightgreen;" >   12-1pm available <input type="radio" name="selected_slot" value="mon_12_1"></td>
+              {% elif "mon_12_1" in booked %}
+                     <td style="background-color:lightgray;" >   12-1pm booked <input type="radio" name="selected_slot" value="mon_12_1" disabled> </td>
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "mon_2_3" not in availability %}
+                     <td style="background-color:red;" >   2-3pm not available  </td>
+              {% elif "mon_2_3" in availability and "mon_2_3" not in booked %}
+                     <td style="background-color:lightgreen;" >   2-3pm available <input type="radio" name="selected_slot" value="mon_2_3"></td>
+              {% elif "mon_2_3" in booked %}
+                     <td style="background-color:lightgray;" >   2-3pm booked <input type="radio" name="selected_slot" value="mon_2_3" disabled> </td>
+              {% endif %}
+
+
+
+              {% if "mon_3_4" not in availability %}
+                     <td style="background-color:red;" >   3-4pm not available  </td>
+              {% elif "mon_3_4" in availability and "mon_3_4" not in booked %}
+                     <td style="background-color:lightgreen;" >   3-4pm available <input type="radio" name="selected_slot" value="mon_3_4"></td>
+              {% elif "mon_3_4" in booked %}
+                     <td style="background-color:lightgray;" >   3-4pm booked <input type="radio" name="selected_slot" value="mon_3_4" disabled> </td>
+              {% endif %}
+
+
+
+               
+              {% if "mon_4_5" not in availability %}
+                     <td style="background-color:red;" >   4-5pm not available  </td>
+              {% elif "mon_4_5" in availability and "mon_4_5" not in booked %} 
+                     <td style="background-color:lightgreen;" >   4-5pm available <input type="radio" name="selected_slot" value="mon_4_5"></td>
+              {% elif "mon_4_5" in booked %}
+                     <td style="background-color:lightgray;" >   4-5pm booked <input type="radio" name="selected_slot" value="mon_4_5" disabled> </td>
+              {% endif %}
+       </tr>
+
+
+       <tr>
+              <td> Tuesday, </td>
+
+              {% if "tue_9_10" not in availability %}
+                     <td style="background-color:red;" >   9-10am not available  </td>
+              {% elif "tue_9_10" in availability and "tue_9_10" not in booked %}
+                     <td style="background-color:lightgreen;" >   9-10am available <input type="radio" name="selected_slot" value="tue_9_10"></td>
+              {% elif "tue_9_10" in booked %}
+                     <td style="background-color:lightgray;" >   9-10am booked <input type="radio" name="selected_slot" value="tue_9_10" disabled> </td>
+              {% endif %}
+
+              
+              {% if "tue_10_11"  not in  availability %}
+                     <td style="background-color:red;" >   10-11am not available  </td>
+              {% elif "tue_10_11" in availability and "tue_10_11" not in booked %}
+                     <td style="background-color:lightgreen;" >   10-11am available <input type="radio" name="selected_slot" value="tue_10_11"></td>
+              {% elif "tue_10_11" in booked %}
+                     <td style="background-color:lightgray;" >   10-11am booked <input type="radio" name="selected_slot" value="tue_10_11" disabled> </td>
+              {% endif %}
+
+
+
+
+              {% if "tue_11_12" not in availability %}
+                     <td style="background-color:red;" >   11-12am not available  </td>
+              {% elif "tue_11_12" in availability and "tue_11_12" not in booked %}
+                     <td style="background-color:lightgreen;" >   11-12am available <input type="radio" name="selected_slot" value="tue_11_12"></td>
+              {% elif "tue_11_12" in booked %}
+                     <td style="background-color:lightgray;" >   11-12am booked <input type="radio" name="selected_slot" value="tue_11_12" disabled> </td>
+              {% endif %}
+
+
+              {% if "tue_12_1" not in availability %}
+                     <td style="background-color:red;" >   12-1pm not available  </td>
+              {% elif "tue_12_1" in availability and "tue_12_1" not in booked %}
+                     <td style="background-color:lightgreen;" >   12-1pm available <input type="radio" name="selected_slot" value="tue_12_1"> </td>
+              {% elif "tue_12_1" in booked %}
+                     <td style="background-color:lightgray;" >   12-1pm booked <input type="radio" name="selected_slot" value="tue_12_1" disabled> </td>
+              {% endif %}
+
+
+              <td> 1-2pm break </td>
+
+
+
+              {% if "tue_2_3" not in availability %}
+                     <td style="background-color:red;" >   2-3pm not available  </td>
+              {% elif "tue_2_3" in availability and "tue_2_3" not in booked %}
+                     <td style="background-color:lightgreen;" > 2-3pm available <input type="radio" name="selected_slot" value="tue_2_3" > </td>
+              {% elif "tue_2_3" in booked %}
+                     <td style="background-color:lightgray;" >   2-3pm booked <input type="radio" name="selected_slot" value="tue_2_3" disabled> </td>
+              {% endif %}
+
+
+
+              {% if "tue_3_4" not in availability %}
+                     <td style="background-color:red;" >   3-4pm not available </td>
+              {% elif "tue_3_4" in availability and "tue_3_4" not in booked %}
+                     <td style="background-color: lightgreen;" > 3-4pm available  <input type="radio" name="selected_slot" value="tue_3_4" > </td>
+              {% elif "tue_3_4" in booked %}
+                     <td style="background-color:lightgray;" >   3-4pm booked <input type="radio" name="selected_slot" value="tue_3_4" disabled> </td>
+              {% endif %}
+
+
+              {% if "tue_4_5" not in availability %}
+                     <td style="background-color:red;" >   4-5pm not available  </td>
+              {% elif "tue_4_5" in availability and "tue_4_5" not in booked %}
+                     <td style="background-color: lightgreen;" > 4-5pm  available <input type="radio" name="selected_slot" value="tue_4_5" > </td>
+              {% elif "tue_4_5" in booked %}
+                     <td style="background-color:lightgray;" >   4-5pm booked <input type="radio" name="selected_slot" value="tue_4_5" disabled> </td>
+              {% endif %}
+
+       </tr>
+
+
+
+       <tr>
+              <td> Wednesday </td>
+              {% if "wed_9_10" not in availability %}
+                     <td style="background-color:red;" >   9-10am not available  </td>
+              {% elif "wed_9_10" in availability and "wed_9_10" not in booked %} 
+                     <td style="background-color:lightgreen;" >   9-10am  available <input type="radio" name="selected_slot" value="wed_9_10" > </td>
+              {% elif "wed_9_10" in booked %}
+                     <td style="background-color:lightgray;" >   9-10am booked <input type="radio" name="selected_slot" value="wed_9_10" disabled> </td>
+              {% endif %}
+
+
+              {% if "wed_10_11"  not in  availability %}
+                     <td style="background-color:red;" >   10-11am not available  </td>
+              {% elif "wed_10_11" in availability and "wed_10_11" not in booked %}
+                     <td style="background-color:lightgreen;" >   10-11am available <input type="radio" name="selected_slot" value="wed_10_11" > </td>
+              {% elif "wed_10_11" in booked %}
+                     <td style="background-color:lightgray;" >   10-11am booked <input type="radio" name="selected_slot" value="wed_10_11" disabled> </td>       
+              {% endif %}
+
+              {% if "wed_11_12"  not in  availability %}
+                     <td style="background-color:red;" >   11-12am not available  </td>
+              {% elif "wed_11_12" in availability and "wed_11_12" not in booked %}
+                     <td style="background-color:lightgreen;" >   11-12am available <input type="radio" name="selected_slot" value="wed_11_12" > </td>
+              {% elif "wed_11_12" in booked %}
+                     <td style="background-color:lightgray;" >   11-12am booked <input type="radio" name="selected_slot" value="wed_11_12" disabled> </td>       
+              {% endif %}
+
+
+              {% if "wed_12_1"  not in  availability %}
+                     <td style="background-color:red;" >   12-1pm not available  </td>
+              {% elif "wed_12_1" in availability and "wed_12_1" not in booked %}
+                     <td style="background-color:lightgreen;" >   12-1pm available <input type="radio" name="selected_slot" value="wed_12_1" > </td>
+              {% elif "wed_12_1" in booked %}
+                     <td style="background-color:lightgray;" >   12-1pm booked <input type="radio" name="selected_slot" value="wed_12_1" disabled> </td>  
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "wed_2_3"  not in  availability %}
+                     <td style="background-color:red;" >   2-3pm not available </td>
+              {% elif "wed_2_3" in availability and "wed_2_3" not in booked %}
+                     <td style="background-color:lightgreen;" >   2-3pm available <input type="radio" name="selected_slot" value="wed_2_3" > </td>
+              {% elif "wed_2_3" in booked %}
+                     <td style="background-color:lightgray;" >   2-3pm booked <input type="radio" name="selected_slot" value="wed_2_3" disabled> </td>
+              {% endif %}
+
+              {% if "wed_3_4"  not in  availability %}
+                     <td style="background-color:red;" >   3-4pm not available  </td>
+              {% elif "wed_3_4" in availability and "wed_3_4" not in booked %}
+                     <td style="background-color:lightgreen;" >   3-4pm available <input type="radio" name="selected_slot" value="wed_3_4" > </td>
+              {% elif "wed_3_4" in booked %}
+                     <td style="background-color:lightgray;" >   3-4pm booked <input type="radio" name="selected_slot" value="wed_3_4" disabled> </td>
+              {% endif %}
+
+              {% if "wed_4_5"  not in  availability %}
+                     <td style="background-color:red;" >   4-5pm not available </td>
+              {% elif "wed_4_5" in availability and "wed_4_5" not in booked %}
+                     <td style="background-color:lightgreen;" >   4-5pm  available<input type="radio" name="selected_slot" value="wed_4_5" > </td>
+              {% elif "wed_4_5" in booked %}
+                     <td style="background-color:lightgray;" >   4-5pm booked <input type="radio" name="selected_slot" value="wed_4_5" disabled> </td>
+              {% endif %}
+       </tr>
+
+       <tr>
+              <td> Thursday </td>
+              {% if "thu_9_10" not in availability %}
+                     <td style="background-color:red;" >   9-10am not available </td>
+              {% elif "thu_9_10" in availability and "thu_9_10" not in booked %}
+                     <td style="background-color:lightgreen;" >   9-10am  available <input type="radio" name="selected_slot" value="thu_9_10" > </td>
+              {% elif "thu_9_10" in booked %}
+                     <td style="background-color:lightgray;" >   9-10am booked <input type="radio" name="selected_slot" value="thu_9_10" disabled> </td>
+              
+              {% endif %}
+
+
+              {% if "thu_10_11"  not in  availability %}
+                     <td style="background-color:red;" >   10-11am not available </td>
+              {% elif "thu_10_11" in availability and "thu_10_11" not in booked %}
+                     <td style="background-color:lightgreen;" >   10-11am  available <input type="radio" name="selected_slot" value="thu_10_11" > </td>
+              {% elif "thu_10_11" in booked %}
+                     <td style="background-color:lightgray;" >   10-11am booked <input type="radio" name="selected_slot" value="thu_10_11" disabled> </td>
+              {% endif %}
+
+
+
+              {% if "thu_11_12"  not in  availability %}
+                     <td style="background-color:red;" >   11-12am not available </td>
+              {% elif "thu_11_12" in availability and "thu_11_12" not in booked %}
+                     <td style="background-color:lightgreen;" >   11-12am  available <input type="radio" name="selected_slot" value="thu_11_12" > </td> 
+              {% elif "thu_11_12" in booked %}
+                     <td style="background-color:lightgray;" >   11-12am booked <input type="radio" name="selected_slot" value="thu_11_12" disabled> </td>
+              {% endif %}
+
+              {% if "thu_12_1"  not in  availability %}
+                     <td style="background-color:red;" >   12-1pm not available </td>
+              {% elif "thu_12_1" in availability and "thu_12_1" not in booked %}
+                     <td style="background-color:lightgreen;" >   12-1pm  available <input type="radio" name="selected_slot" value="thu_12_1" > </td> 
+              {% elif "thu_12_1" in booked %}
+                     <td style="background-color:lightgray;" >   12-1pm booked <input type="radio" name="selected_slot" value="thu_12_1" disabled> </td>
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "thu_2_3"  not in  availability %}
+                     <td style="background-color:red;" >   2-3pm not available </td>
+              {% elif "thu_2_3" in availability and "thu_2_3" not in booked %}
+                     <td style="background-color:lightgreen;" >   2-3pm  available <input type="radio" name="selected_slot" value="thu_2_3" > </td> 
+              {% elif "thu_2_3" in booked %}
+                     <td style="background-color:lightgray;" >   2-3pm booked <input type="radio" name="selected_slot" value="thu_2_3" disabled> </td>
+              {% endif %}
+
+              {% if "thu_3_4"  not in  availability %}
+                     <td style="background-color:red;" >   3-4pm not available </td>
+              {% elif "thu_3_4" in availability and "thu_3_4" not in booked %}
+                     <td style="background-color:lightgreen;" >   3-4pm  available <input type="radio" name="selected_slot" value="thu_3_4" > </td> 
+              {% elif "thu_3_4" in booked %}
+                     <td style="background-color:lightgray;" >   3-4pm booked <input type="radio" name="selected_slot" value="thu_3_4" disabled> </td>
+              {% endif %}
+
+              {% if "thu_4_5"  not in  availability %}
+                     <td style="background-color:red;" >   4-5pm not available </td>
+              {% elif "thu_4_5" in availability and "thu_4_5" not in booked %}
+                     <td style="background-color:lightgreen;" >   4-5pm  available <input type="radio" name="selected_slot" value="thu_4_5" > </td> 
+              {% elif "thu_4_5" in booked %}
+                     <td style="background-color:lightgray;" >   4-5pm booked <input type="radio" name="selected_slot" value="thu_4_5" disabled> </td>
+              {% endif %}   
+       </tr>
+
+       <tr>
+              <td> Friday, </td>
+              {% if "fri_9_10"  not in  availability %}
+                     <td style="background-color:red;" >   9-10am not available </td>
+              {% elif "fri_9_10" in availability and "fri_9_10" not in booked %}
+                     <td style="background-color:lightgreen;" >   9-10am  available <input type="radio" name="selected_slot" value="fri_9_10" > </td> 
+              {% elif "fri_9_10" in booked %}
+                     <td style="background-color:lightgray;" >   9-10am booked <input type="radio" name="selected_slot" value="fri_9_10" disabled> </td>
+              {% endif %}
+
+              {% if "fri_10_11"  not in  availability %}
+                     <td style="background-color:red;" >   10-11am not available </td>
+              {% elif "fri_10_11" in availability and "fri_10_11" not in booked %}
+                     <td style="background-color:lightgreen;" >   10-11am  available <input type="radio" name="selected_slot" value="fri_10_11" > </td> 
+              {% elif "fri_10_11" in booked %}
+                     <td style="background-color:lightgray;" >   10-11am booked <input type="radio" name="selected_slot" value="fri_10_11" disabled> </td>
+              {% endif %}
+
+              {% if "fri_11_12"  not in  availability %}
+                     <td style="background-color:red;" >   11-12am not available </td>
+              {% elif "fri_11_12" in availability and "fri_11_12" not in booked %}
+                     <td style="background-color:lightgreen;" >   11-12am  available <input type="radio" name="selected_slot" value="fri_11_12" > </td>
+              {% elif "fri_11_12" in booked %}
+                     <td style="background-color:lightgray;" >   11-12am booked <input type="radio" name="selected_slot" value="fri_11_12" disabled> </td>
+              {% endif %}
+
+              {% if "fri_12_1"  not in  availability %}
+                     <td style="background-color:red;" >   12-1pm not available </td>
+              {% elif "fri_12_1" in availability and "fri_12_1" not in booked %}
+                     <td style="background-color:lightgreen;" >   12-1pm  available <input type="radio" name="selected_slot" value="fri_12_1" > </td>
+              {% elif "fri_12_1" in booked %}
+                     <td style="background-color:lightgray;" >   12-1pm booked <input type="radio" name="selected_slot" value="fri_12_1" disabled> </td>
+              {% endif %}
+
+
+              <td> 1-2pm break </td>      
+
+              {% if "fri_2_3"  not in  availability %}
+                     <td style="background-color:red;" >   2-3pm not available </td>
+              {% elif "fri_2_3" in availability and "fri_2_3" not in booked %}
+                     <td style="background-color:lightgreen;" >   2-3pm  available <input type="radio" name="selected_slot" value="fri_2_3" > </td>
+              {% elif "fri_2_3" in booked %}
+                     <td style="background-color:lightgray;" >   2-3pm booked <input type="radio" name="selected_slot" value="fri_2_3" disabled> </td>
+              {% endif %}
+
+              {% if "fri_3_4"  not in  availability %}
+                     <td style="background-color:red;" >   3-4pm not available </td>
+              {% elif "fri_3_4" in availability and "fri_3_4" not in booked %}
+                     <td style="background-color:lightgreen;" >   3-4pm  available <input type="radio" name="selected_slot" value="fri_3_4" > </td>
+              {% elif "fri_3_4" in booked %}
+                     <td style="background-color:lightgray;" >   3-4pm booked <input type="radio" name="selected_slot" value="fri_3_4" disabled> </td>
+              {% endif %}
+
+              {% if "fri_4_5"  not in  availability %}
+                     <td style="background-color:red;" >   4-5pm not available </td>
+              {% elif "fri_4_5" in availability and "fri_4_5" not in booked %}
+                     <td style="background-color:lightgreen;" >   4-5pm  available <input type="radio" name="selected_slot" value="fri_4_5" > </td>
+              {% elif "fri_4_5" in booked %}
+                     <td style="background-color:lightgray;" >   4-5pm booked <input type="radio" name="selected_slot" value="fri_4_5" disabled> </td>
+              {% endif %}
+       </tr>
+
+       <tr>
+              <td> Saturday, </td>
+              {% if "sat_9_10" not in availability %}
+                     <td style="background-color:red;" >   9-10am not available </td>
+              {% elif "sat_9_10" in availability and "sat_9_10" not in booked %}
+                     <td style="background-color:lightgreen;" >   9-10am  available <input type="radio" name="selected_slot" value="sat_9_10" > </td>
+              {% elif "sat_9_10" in booked %}
+                     <td style="background-color:lightgray;" >   9-10am booked <input type="radio" name="selected_slot" value="sat_9_10" disabled> </td>
+              {% endif %}
+
+              {% if "sat_10_11"  not in  availability %}
+                     <td style="background-color:red;" >   10-11am not available </td>
+              {% elif "sat_10_11" in availability and "sat_10_11" not in booked %}
+                     <td style="background-color:lightgreen;" >   10-11am  available <input type="radio" name="selected_slot" value="sat_10_11" > </td>
+              {% elif "sat_10_11" in booked %}
+                     <td style="background-color:lightgray;" >   10-11am booked <input type="radio" name="selected_slot" value="sat_10_11" disabled> </td>
+              {% endif %}
+
+              {% if "sat_11_12"  not in  availability %}
+                     <td style="background-color:red;" >   11-12am not available </td>
+              {% elif "sat_11_12" in availability and "sat_11_12" not in booked %}
+                     <td style="background-color:lightgreen;" >   11-12am  available <input type="radio" name="selected_slot" value="sat_11_12" > </td>
+              {% elif "sat_11_12" in booked %}
+                     <td style="background-color:lightgray;" >   11-12am booked <input type="radio" name="selected_slot" value="sat_11_12" disabled> </td>
+              {% endif %}
+
+              {% if "sat_12_1"  not in  availability %}
+              <td style="background-color:red;" >   12-1pm not available </td>
+              {% elif "sat_12_1" in availability and "sat_12_1" not in booked %}
+              <td style="background-color:lightgreen;" >   12-1pm  available <input type="radio" name="selected_slot" value="sat_12_1" > </td> 
+              {% elif "sat_12_1" in booked %}
+                     <td style="background-color:lightgray;" >   12-1pm booked <input type="radio" name="selected_slot" value="sat_12_1" disabled> </td>
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "sat_2_3"  not in  availability %}
+                     <td style="background-color:red;" >   2-3pm not available </td>
+              {% elif "sat_2_3" in availability and "sat_2_3" not in booked %}
+                     <td style="background-color:lightgreen;" >   2-3pm  available <input type="radio" name="selected_slot" value="sat_2_3" > </td>
+              {% elif "sat_2_3" in booked %}
+                     <td style="background-color:lightgray;" >   2-3pm booked <input type="radio" name="selected_slot" value="sat_2_3" disabled> </td>
+              {% endif %}
+
+              {% if "sat_3_4"  not in  availability %}
+                     <td style="background-color:red;" >   3-4pm not available </td>
+              {% elif "sat_3_4" in availability and "sat_3_4" not in booked %}
+                     <td style="background-color:lightgreen;" >   3-4pm  available <input type="radio" name="selected_slot" value="sat_3_4" > </td>
+              {% elif "sat_3_4" in booked %}
+                     <td style="background-color:lightgray;" >   3-4pm booked <input type="radio" name="selected_slot" value="sat_3_4" disabled> </td>
+              {% endif %}
+
+              {% if "sat_4_5"  not in  availability %}
+                     <td style="background-color:red;" >   4-5pm not available </td>
+              {% elif "sat_4_5" in availability and "sat_4_5" not in booked %}
+                     <td style="background-color:lightgreen;" >   4-5pm  available <input type="radio" name="selected_slot" value="sat_4_5" > </td>
+              {% elif "sat_4_5" in booked %}
+                     <td style="background-color:lightgray;" >   4-5pm booked <input type="radio" name="selected_slot" value="sat_4_5" disabled> </td>
+              {% endif %}
+       </tr>
+
+
+       <tr>
+              <td> Sunday, </td>
+              {% if "sun_9_10" not in availability %}
+              <td style="background-color:red;" >   9-10am not available </td>
+              {% elif "sun_9_10" in availability and "sun_9_10" not in booked %}
+              <td style="background-color:lightgreen;" >   9-10am  available <input type="radio" name="selected_slot" value="sun_9_10" > </td>
+              {% elif "sun_9_10" in booked %}
+              <td style="background-color:lightgray;" >   9-10am booked <input type="radio" name="selected_slot" value="sun_9_10" disabled> </td>
+              {% endif %}
+
+              {% if "sun_10_11"  not in  availability %}
+              <td style="background-color:red;" >   10-11am not available </td>
+              {% elif "sun_10_11" in availability and "sun_10_11" not in booked %}
+              <td style="background-color:lightgreen;" >   10-11am available <input type="radio" name="selected_slot" value="sun_10_11" > </td> 
+              {% elif "sun_10_11" in booked %}
+              <td style="background-color:lightgray;" >   10-11am booked <input type="radio" name="selected_slot" value="sun_10_11" disabled> </td>
+              {% endif %}
+
+              {% if "sun_11_12"  not in  availability %}
+              <td style="background-color:red;" >   11-12am not available </td>
+              {% elif "sun_11_12" in availability and "sun_11_12" not in booked %}
+              <td style="background-color:lightgreen;" >   11-12am available <input type="radio" name="selected_slot" value="sun_11_12" > </td> 
+              {% elif "sun_11_12" in booked %}
+              <td style="background-color:lightgray;" >   11-12am booked <input type="radio" name="selected_slot" value="sun_11_12" disabled> </td>
+              {% endif %}
+
+              {% if "sun_12_1"  not in  availability %}
+              <td style="background-color:red;" >   12-1pm not available </td>
+              {% elif "sun_12_1" in availability and "sun_12_1" not in booked %}
+              <td style="background-color:lightgreen;" >   12-1pm available <input type="radio" name="selected_slot" value="sun_12_1" > </td> 
+              {% elif "sun_12_1" in booked %}
+              <td style="background-color:lightgray;" >   12-1pm booked <input type="radio" name="selected_slot" value="sun_12_1" disabled> </td>  
+              {% endif %}
+
+              <td> 1-2pm break </td>
+
+              {% if "sun_2_3"  not in  availability %}
+              <td style="background-color:red;" >   2-3pm not available </td>
+              {% elif "sun_2_3" in availability and "sun_2_3" not in booked %}
+              <td style="background-color:lightgreen;" >   2-3pm available <input type="radio" name="selected_slot" value="sun_2_3" > </td> 
+              {% elif "sun_2_3" in booked %}
+              <td style="background-color:lightgray;" >   2-3pm booked <input type="radio" name="selected_slot" value="sun_2_3" disabled> </td>
+              {% endif %}
+
+              {% if "sun_3_4"  not in  availability %}
+              <td style="background-color:red;" >   3-4pm not available </td>
+              {% elif "sun_3_4" in availability and "sun_3_4" not in booked %}
+              <td style="background-color:lightgreen;" >   3-4pm available <input type="radio" name="selected_slot" value="sun_3_4" > </td> 
+              {% elif "sun_3_4" in booked %}
+              <td style="background-color:lightgray;" >   3-4pm booked <input type="radio" name="selected_slot" value="sun_3_4" disabled> </td>    
+              {% endif %}
+
+              {% if "sun_4_5"  not in  availability %}
+              <td style="background-color:red;" >   4-5pm not available </td>
+              {% elif "sun_4_5" in availability and "sun_4_5" not in booked %}
+              <td style="background-color:lightgreen;" >   4-5pm available <input type="radio" name="selected_slot" value="sun_4_5" > </td> 
+              {% elif "sun_4_5" in booked %}
+              <td style="background-color:lightgray;" >   4-5pm booked <input type="radio" name="selected_slot" value="sun_4_5" disabled> </td>    
+              {% endif %}
+       </tr>
+</table>
+
+       {% if current_user.role == 'patient' %}
+              <button type="submit">Book the Slot</button>
+       {% endif %}
+
+       {% if current_user.role == 'doctor' %}
+       <a href="{{ url_for('doctor.edit_availability', doctor_username=doctor.username) }}"> Edit Availability </a>
+       {% endif %}
+
+</form>
+
+
+<br>
+
+{% endif %}
+
+{% endblock %} 
