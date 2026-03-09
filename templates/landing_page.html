@@ -1,12 +1,676 @@
 {% extends "base.html" %}
 
-{% block title %} Hospital Management System {% endblock %}
+{% block title %}Home | Hospital Management System{% endblock %}
+
+{% block head %}
+<style>
+       /* Modern Glassmorphism & UI Design Aesthetic */
+       :root {
+              --glass-bg: rgba(255, 255, 255, 0.6);
+              --glass-border: rgba(255, 255, 255, 0.8);
+              --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.07);
+              --accent-gradient: linear-gradient(135deg, #2563eb, #7c3aed);
+       }
+
+       body {
+              background-color: #f8fafc;
+       }
+
+       .landing-wrapper {
+              overflow: hidden;
+              position: relative;
+              padding-bottom: 4rem;
+       }
+
+       /* Atmospheric Background Blobs */
+       .bg-blob {
+              position: absolute;
+              border-radius: 50%;
+              filter: blur(80px);
+              z-index: -1;
+              opacity: 0.6;
+              animation: blob-float 15s infinite alternate ease-in-out;
+       }
+
+       .blob-1 {
+              top: -5%;
+              left: -5%;
+              width: 600px;
+              height: 600px;
+              background: #e0f2fe;
+       }
+
+       .blob-2 {
+              top: 20%;
+              right: -10%;
+              width: 700px;
+              height: 700px;
+              background: #ede9fe;
+              animation-delay: -5s;
+       }
+
+       .blob-3 {
+              top: 50%;
+              left: 50%;
+              transform: translateX(-50%);
+              width: 900px;
+              height: 400px;
+              background: rgba(219, 234, 254, 0.5);
+              animation-delay: -2s;
+       }
+
+       /* Animations */
+       @keyframes blob-float {
+              0% {
+                     transform: translateY(0) scale(1) rotate(0deg);
+              }
+
+              100% {
+                     transform: translateY(-30px) scale(1.05) rotate(5deg);
+              }
+       }
+
+       @keyframes fade-up {
+              0% {
+                     opacity: 0;
+                     transform: translateY(30px);
+              }
+
+              100% {
+                     opacity: 1;
+                     transform: translateY(0);
+              }
+       }
+
+       @keyframes float-gentle {
+              0% {
+                     transform: translateY(0);
+              }
+
+              50% {
+                     transform: translateY(-10px);
+              }
+
+              100% {
+                     transform: translateY(0);
+              }
+       }
+
+       /* Hero Section */
+       .hero-premium {
+              min-height: 85vh;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              text-align: center;
+              padding: 4rem 2rem 2rem;
+              position: relative;
+              z-index: 10;
+       }
+
+       .badge-premium {
+              background: rgba(255, 255, 255, 0.7);
+              backdrop-filter: blur(10px);
+              border: 1px solid var(--glass-border);
+              padding: 0.6rem 1.8rem;
+              border-radius: 50px;
+              font-size: 0.95rem;
+              font-weight: 600;
+              color: #4f46e5;
+              margin-bottom: 2rem;
+              box-shadow: var(--glass-shadow);
+              animation: fade-up 1s ease-out;
+              display: inline-flex;
+              align-items: center;
+              gap: 0.5rem;
+       }
+
+       .badge-premium::before {
+              content: '';
+              display: inline-block;
+              width: 8px;
+              height: 8px;
+              background: #4f46e5;
+              border-radius: 50%;
+              box-shadow: 0 0 10px #4f46e5;
+       }
+
+       .title-premium {
+              font-size: clamp(3rem, 6vw, 6rem);
+              font-weight: 800;
+              line-height: 1.1;
+              color: #0f172a;
+              margin-bottom: 1.5rem;
+              letter-spacing: -0.03em;
+              animation: fade-up 1s ease-out 0.2s both;
+       }
+
+       .title-premium span {
+              background: var(--accent-gradient);
+              -webkit-background-clip: text;
+              background-clip: text;
+              -webkit-text-fill-color: transparent;
+              position: relative;
+       }
+
+       .subtitle-premium {
+              font-size: clamp(1.1rem, 2vw, 1.4rem);
+              color: #475569;
+              max-width: 750px;
+              margin: 0 auto 3rem auto;
+              line-height: 1.7;
+              animation: fade-up 1s ease-out 0.4s both;
+       }
+
+       .action-group-premium {
+              display: flex;
+              gap: 1.5rem;
+              justify-content: center;
+              animation: fade-up 1s ease-out 0.6s both;
+       }
+
+       .btn-glowing {
+              background: var(--accent-gradient);
+              color: white;
+              padding: 1.2rem 3rem;
+              border-radius: 50px;
+              font-size: 1.15rem;
+              font-weight: 600;
+              text-decoration: none;
+              box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+              transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+              border: none;
+              position: relative;
+              overflow: hidden;
+              z-index: 1;
+       }
+
+       .btn-glowing::before {
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              background: linear-gradient(135deg, #7c3aed, #2563eb);
+              z-index: -1;
+              transition: opacity 0.3s ease;
+              opacity: 0;
+       }
+
+       .btn-glowing:hover {
+              transform: translateY(-5px) scale(1.02);
+              box-shadow: 0 15px 35px rgba(79, 70, 229, 0.6);
+              color: white;
+       }
+
+       .btn-glowing:hover::before {
+              opacity: 1;
+       }
+
+       .btn-outline-premium {
+              background: rgba(255, 255, 255, 0.8);
+              backdrop-filter: blur(10px);
+              color: #0f172a;
+              padding: 1.2rem 3rem;
+              border-radius: 50px;
+              font-size: 1.15rem;
+              font-weight: 600;
+              text-decoration: none;
+              border: 1px solid rgba(15, 23, 42, 0.1);
+              box-shadow: var(--glass-shadow);
+              transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+       }
+
+       .btn-outline-premium:hover {
+              background: white;
+              transform: translateY(-5px) scale(1.02);
+              box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+       }
+
+       /* 3D Dashboard Preview */
+       .dashboard-preview-container {
+              width: 100%;
+              max-width: 1100px;
+              margin: 4rem auto 0;
+              position: relative;
+              animation: fade-up 1.2s ease-out 0.8s both;
+              perspective: 1200px;
+              padding: 0 1rem;
+       }
+
+       .dashboard-mockup {
+              background: rgba(255, 255, 255, 0.85);
+              backdrop-filter: blur(24px);
+              border: 1px solid var(--glass-border);
+              border-radius: 20px;
+              box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.2);
+              padding: 1rem;
+              transform: rotateX(8deg) rotateY(0deg) scale(0.95);
+              transform-origin: center top;
+              transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+       }
+
+       .dashboard-mockup:hover {
+              transform: rotateX(0deg) rotateY(0deg) scale(1);
+       }
+
+       .mockup-header {
+              height: 12px;
+              display: flex;
+              gap: 8px;
+              margin-bottom: 1.2rem;
+              padding-left: 0.5rem;
+       }
+
+       .mockup-dot {
+              width: 12px;
+              height: 12px;
+              border-radius: 50%;
+       }
+
+       .dot-r {
+              background: #ff5f56;
+       }
+
+       .dot-y {
+              background: #ffbd2e;
+       }
+
+       .dot-g {
+              background: #27c93f;
+       }
+
+       .mockup-body {
+              background: rgba(248, 250, 252, 0.7);
+              height: 480px;
+              border-radius: 12px;
+              display: grid;
+              grid-template-columns: 240px 1fr;
+              gap: 1.5rem;
+              padding: 1.5rem;
+              overflow: hidden;
+              border: 1px solid rgba(255, 255, 255, 0.5);
+       }
+
+       .mockup-sidebar {
+              background: white;
+              border-radius: 10px;
+              padding: 1.5rem;
+              display: flex;
+              flex-direction: column;
+              gap: 1rem;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+       }
+
+       .mockup-bar {
+              height: 36px;
+              border-radius: 8px;
+              background: #f1f5f9;
+       }
+
+       .mockup-bar.active {
+              background: #e0f2fe;
+       }
+
+       .mockup-bar.short {
+              width: 70%;
+       }
+
+       .mockup-main {
+              display: flex;
+              flex-direction: column;
+              gap: 1.5rem;
+       }
+
+       .mockup-top-cards {
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 1.5rem;
+       }
+
+       .mockup-card {
+              background: white;
+              height: 110px;
+              border-radius: 10px;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+              padding: 1.2rem;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+       }
+
+       .card-title {
+              width: 60%;
+              height: 14px;
+              border-radius: 4px;
+              background: #e2e8f0;
+       }
+
+       .card-val {
+              width: 40%;
+              height: 24px;
+              border-radius: 4px;
+              background: #cbd5e1;
+       }
+
+       .mockup-graph {
+              background: white;
+              flex: 1;
+              border-radius: 12px;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+              position: relative;
+              overflow: hidden;
+       }
+
+       .graph-line {
+              position: absolute;
+              bottom: 20px;
+              left: 20px;
+              right: 20px;
+              height: 120px;
+              border-bottom: 2px dashed #cbd5e1;
+              display: flex;
+              align-items: flex-end;
+              gap: 20px;
+       }
+
+       .graph-bar {
+              flex: 1;
+              background: linear-gradient(to top, #bae6fd, #38bdf8);
+              border-radius: 4px 4px 0 0;
+              opacity: 0.8;
+       }
+
+       /* Interactive Stats Grid */
+       .stats-section {
+              padding: 6rem 2rem;
+              position: relative;
+              z-index: 10;
+       }
+
+       .stats-grid {
+              max-width: 1100px;
+              margin: 0 auto;
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 2rem;
+              background: rgba(255, 255, 255, 0.4);
+              backdrop-filter: blur(20px);
+              border: 1px solid var(--glass-border);
+              border-radius: 30px;
+              padding: 4rem;
+              box-shadow: var(--glass-shadow);
+       }
+
+       .stat-item {
+              text-align: center;
+              padding: 1rem;
+       }
+
+       .stat-value {
+              font-size: 4rem;
+              font-weight: 800;
+              color: #0f172a;
+              line-height: 1;
+              margin-bottom: 1rem;
+              background: var(--accent-gradient);
+              -webkit-background-clip: text;
+              background-clip: text;
+              -webkit-text-fill-color: transparent;
+       }
+
+       .stat-label {
+              font-size: 1.25rem;
+              color: #475569;
+              font-weight: 600;
+       }
+
+       /* Feature Highlights */
+       .features-premium {
+              padding: 2rem 2rem 8rem;
+              max-width: 1200px;
+              margin: 0 auto;
+              position: relative;
+              z-index: 10;
+       }
+
+       .features-header {
+              text-align: center;
+              margin-bottom: 5rem;
+       }
+
+       .features-header h2 {
+              font-size: 3rem;
+              color: #0f172a;
+              font-weight: 800;
+              letter-spacing: -0.02em;
+       }
+
+       .features-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+              gap: 2.5rem;
+       }
+
+       .feature-premium-card {
+              background: rgba(255, 255, 255, 0.6);
+              backdrop-filter: blur(12px);
+              border: 1px solid var(--glass-border);
+              border-radius: 24px;
+              padding: 3rem 2.5rem;
+              transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+              position: relative;
+              overflow: hidden;
+              box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+       }
+
+       .feature-premium-card:hover {
+              transform: translateY(-15px);
+              background: white;
+              box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+       }
+
+       .feature-icon {
+              width: 70px;
+              height: 70px;
+              border-radius: 20px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 2rem;
+              margin-bottom: 2rem;
+              background: linear-gradient(135deg, #eff6ff, #dbeafe);
+              color: #2563eb;
+              box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+       }
+
+       .feature-premium-card h3 {
+              font-size: 1.6rem;
+              color: #0f172a;
+              margin-bottom: 1.2rem;
+              font-weight: 700;
+       }
+
+       .feature-premium-card p {
+              color: #475569;
+              line-height: 1.7;
+              font-size: 1.05rem;
+              margin: 0;
+       }
+
+       @media (max-width: 992px) {
+              .stats-grid {
+                     grid-template-columns: 1fr;
+                     padding: 2.5rem;
+                     gap: 3rem;
+              }
+
+              .mockup-body {
+                     grid-template-columns: 1fr;
+                     height: 600px;
+              }
+
+              .mockup-sidebar {
+                     display: none;
+              }
+
+              .mockup-top-cards {
+                     grid-template-columns: 1fr;
+              }
+       }
+
+       @media (max-width: 768px) {
+              .title-premium {
+                     font-size: 2.8rem;
+              }
+
+              .hero-premium {
+                     padding-top: 5rem;
+                     min-height: auto;
+              }
+
+              .action-group-premium {
+                     flex-direction: column;
+                     gap: 1rem;
+              }
+
+              .btn-glowing,
+              .btn-outline-premium {
+                     width: 100%;
+              }
+
+              .dashboard-preview-container {
+                     display: none;
+              }
+
+              .features-header h2 {
+                     font-size: 2.2rem;
+              }
+       }
+</style>
+{% endblock %}
 
 {% block content %}
-       <h2>Welcome to the Hospital Management System</h2>
-       <p>Your health, our priority.</p>
+<div class="landing-wrapper">
+       <!-- Atmospheric Blobs -->
+       <div class="bg-blob blob-1"></div>
+       <div class="bg-blob blob-2"></div>
+       <div class="bg-blob blob-3"></div>
 
+       <section class="hero-premium">
+              <div class="badge-premium">Next Generation Healthcare Platform</div>
 
-       <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Login</a>
-       <a href="{{ url_for('auth.register') }}" class="btn btn-secondary">Register</a>
+              <h1 class="title-premium">
+                     Manage your hospital <br>
+                     with <span>pure elegance.</span>
+              </h1>
+
+              <p class="subtitle-premium">
+                     Hospital Management System brings a state-of-the-art digital experience to healthcare. Effortlessly
+                     book appointments, manage patient histories, and streamline doctor availability in seconds.
+              </p>
+
+              <div class="action-group-premium">
+                     <a href="{{ url_for('auth.register') }}" class="btn-glowing">Create Free Account</a>
+                     <a href="{{ url_for('auth.login') }}" class="btn-outline-premium">Sign in to Dashboard</a>
+              </div>
+
+              <div class="dashboard-preview-container">
+                     <div class="dashboard-mockup">
+                            <div class="mockup-header">
+                                   <div class="mockup-dot dot-r"></div>
+                                   <div class="mockup-dot dot-y"></div>
+                                   <div class="mockup-dot dot-g"></div>
+                            </div>
+                            <div class="mockup-body">
+                                   <div class="mockup-sidebar">
+                                          <div class="mockup-bar active"></div>
+                                          <div class="mockup-bar"></div>
+                                          <div class="mockup-bar short"></div>
+                                          <div class="mockup-bar short"></div>
+                                   </div>
+                                   <div class="mockup-main">
+                                          <div class="mockup-top-cards">
+                                                 <div class="mockup-card">
+                                                        <div class="card-title"></div>
+                                                        <div class="card-val"></div>
+                                                 </div>
+                                                 <div class="mockup-card">
+                                                        <div class="card-title" style="width: 40%;"></div>
+                                                        <div class="card-val" style="width: 60%;"></div>
+                                                 </div>
+                                                 <div class="mockup-card">
+                                                        <div class="card-title" style="width: 70%;"></div>
+                                                        <div class="card-val" style="width: 30%;"></div>
+                                                 </div>
+                                          </div>
+                                          <div class="mockup-graph">
+                                                 <div class="graph-line">
+                                                        <div class="graph-bar" style="height: 40%;"></div>
+                                                        <div class="graph-bar" style="height: 60%;"></div>
+                                                        <div class="graph-bar" style="height: 100%;"></div>
+                                                        <div class="graph-bar" style="height: 30%;"></div>
+                                                        <div class="graph-bar" style="height: 80%;"></div>
+                                                        <div class="graph-bar" style="height: 50%;"></div>
+                                                        <div class="graph-bar" style="height: 90%;"></div>
+                                                 </div>
+                                          </div>
+                                   </div>
+                            </div>
+                     </div>
+              </div>
+       </section>
+
+       <section class="stats-section">
+              <div class="stats-grid">
+                     <div class="stat-item">
+                            <div class="stat-value">25K+</div>
+                            <div class="stat-label">Patients Managed</div>
+                     </div>
+                     <div class="stat-item"
+                            style="border-left: 1px solid rgba(0,0,0,0.05); border-right: 1px solid rgba(0,0,0,0.05);">
+                            <div class="stat-value">500+</div>
+                            <div class="stat-label">Expert Specialists</div>
+                     </div>
+                     <div class="stat-item">
+                            <div class="stat-value">99.9%</div>
+                            <div class="stat-label">System Uptime</div>
+                     </div>
+              </div>
+       </section>
+
+       <section class="features-premium">
+              <div class="features-header">
+                     <h2>Designed for Excellence</h2>
+              </div>
+
+              <div class="features-grid">
+                     <!-- Feature 1 -->
+                     <div class="feature-premium-card">
+                            <div class="feature-icon">⚡</div>
+                            <h3>Lightning Fast Booking</h3>
+                            <p>Say goodbye to long waiting lines. Patients can view doctor availability in real-time and
+                                   secure appointments instantly with our optimized booking system.</p>
+                     </div>
+
+                     <!-- Feature 2 -->
+                     <div class="feature-premium-card">
+                            <div class="feature-icon">🛡️</div>
+                            <h3>Secure Patient Records</h3>
+                            <p>Medical histories remain strictly confidential. Our highly resilient infrastructure
+                                   guarantees that vital health information is available securely around the clock.</p>
+                     </div>
+
+                     <!-- Feature 3 -->
+                     <div class="feature-premium-card">
+                            <div class="feature-icon">✨</div>
+                            <h3>Ultimate Dashboard</h3>
+                            <p>Administrators and doctors get a bird's-eye view of everything. From patient influx to
+                                   daily schedules, everything is presented in a remarkably elegant dashboard.</p>
+                     </div>
+              </div>
+       </section>
+</div>
 {% endblock %}

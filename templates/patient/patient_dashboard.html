@@ -1,103 +1,299 @@
 {% extends 'base.html' %}
 
+{% block title %}Patient Dashboard | Hospital Management System{% endblock %}
 
-{% block content %}  
-<h2>Patient Dashboard</h2>
-<p>Welcome, {{ patient_in_focus.username }}!</p>
+{% block head %}
+<style>
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .dashboard-header h2 {
+        margin-bottom: 0.25rem;
+    }
+
+    .dashboard-header p {
+        color: #64748b;
+        margin-bottom: 0;
+    }
+
+    .dashboard-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .card {
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: var(--box-shadow);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .card-header {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--dark-color);
+    }
+
+    /* Profile Details */
+    .profile-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 0.95rem;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: #64748b;
+        font-weight: 500;
+    }
+
+    .info-value {
+        font-weight: 500;
+        color: var(--dark-color);
+        text-align: right;
+        max-width: 60%;
+    }
+
+    /* Badge Styles */
+    .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-radius: 50px;
+        background-color: #f1f5f9;
+        color: #475569;
+    }
+
+    .badge-upcoming {
+        background-color: #e0f2fe;
+        color: #0369a1;
+    }
+
+    .badge-completed {
+        background-color: #d1fae5;
+        color: #065f46;
+    }
+
+    .badge-cancelled {
+        background-color: #fee2e2;
+        color: #991b1b;
+    }
+
+    /* Responsive Grid */
+    @media (max-width: 992px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+    }
+</style>
+{% endblock %}
 
 
+{% block content %}
 
-<a href="{{ url_for('patients.edit_profile', patient_username=patient_in_focus.username) }}">Edit Profile</a><br>
-<a href="{{ url_for('patients.patient_history', patient_username=patient_in_focus.username) }}">History</a><br>
-<a href="{{ url_for('auth.logout') }}">Logout</a><br>
+<div class="dashboard-header">
+    <div>
+        <h2>Patient Dashboard</h2>
+        <p>Welcome back, {{ patient_in_focus.full_name }}!</p>
+    </div>
+    <div class="dashboard-actions">
+        <a href="{{ url_for('patients.edit_profile', patient_username=patient_in_focus.username) }}"
+            class="btn btn-secondary">Edit Profile</a>
+        <a href="{{ url_for('patients.patient_history', patient_username=patient_in_focus.username) }}"
+            class="btn btn-primary">View Medical History</a>
+    </div>
+</div>
 
-Patient Data 
-<br> Full Name : {{ patient_in_focus.full_name }} <br>
-<br> Email : {{ patient_in_focus.email }} <br>
-<br> Age : {{ patient_in_focus.age }} <br>
-<br> Gender : {{ patient_in_focus.gender }} <br>
-<br> Contact : {{ patient_in_focus.contact }} <br>
-<br> Address : {{ patient_in_focus.address }} <br>
-<br> Description : {{ patient_in_focus.description }} <br>
+<div class="dashboard-grid">
+    <!-- Left Column: Patient Profile -->
+    <div class="dashboard-sidebar">
+        <div class="card">
+            <div class="card-header">
+                👤 Personal Details
+            </div>
+            <div class="profile-info">
+                <div class="info-row">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-value">{{ patient_in_focus.full_name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">{{ patient_in_focus.email }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Age</span>
+                    <span class="info-value">{{ patient_in_focus.age }} Years</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Gender</span>
+                    <span class="info-value">{{ patient_in_focus.gender }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Contact</span>
+                    <span class="info-value">{{ patient_in_focus.contact }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Address</span>
+                    <span class="info-value">{{ patient_in_focus.address }}</span>
+                </div>
+                <div class="info-row" style="flex-direction: column; gap: 0.5rem;">
+                    <span class="info-label">Medical Description (Allergies/Conditions)</span>
+                    <span class="info-value"
+                        style="text-align: left; max-width: 100%; background: #f8fafc; padding: 0.75rem; border-radius: 6px;">
+                        {{ patient_in_focus.description or 'No specific conditions noted.' }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <!-- Right Column: Appointments & Departments -->
+    <div class="dashboard-main">
 
+        <div class="card">
+            <div class="card-header">
+                📅 Upcoming Appointments
+            </div>
+            {% if appointments %}
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Time Slot</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td><strong>Dr. {{ appointment.doctor_username }}</strong></td>
+                            <td>
+                                <!-- Parsing the slot string for better display could be done in python, but we format here for now -->
+                                <span style="color: #64748b; font-size: 0.9em;">{{ appointment.appointment_timeslot |
+                                    replace('_', ' ') | title }}</span>
+                            </td>
+                            <td>
+                                <span
+                                    class="badge {% if appointment.status.lower() == 'upcoming' %}badge-upcoming{% elif appointment.status.lower() == 'cancelled' %}badge-cancelled{% else %}badge-completed{% endif %}">
+                                    {{ appointment.status }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if appointment.status.lower() == 'upcoming' %}
+                                <a href="{{ url_for('patients.cancel_appointment', appointment_id=appointment.id) }}"
+                                    class="btn"
+                                    style="color: var(--danger-color); padding: 0.25rem 0.5rem; border: 1px solid var(--danger-color);">Cancel</a>
+                                {% else %}
+                                <span style="color: #94a3b8;">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p style="color: #64748b; margin-bottom: 0;">You have no upcoming appointments.</p>
+            {% endif %}
+        </div>
 
+        <div class="card">
+            <div class="card-header">
+                🏥 Hospital Departments
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Department Name</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for department in departments %}
+                        <tr>
+                            <td style="font-weight: 500;">{{ department.name }}</td>
+                            <td>
+                                <a href="{{ url_for('patients.view_department', department_id=department.id) }}"
+                                    class="btn btn-primary" style="padding: 0.35rem 0.75rem; font-size: 0.85rem;">View
+                                    Details & Doctors</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
+        <div class="card">
+            <div class="card-header">
+                👨‍⚕️ Available Doctors Directory
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Doctor Name</th>
+                            <th>Department</th>
+                            <th>Profile</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doctor in all_doctors %}
+                        <tr>
+                            <td style="font-weight: 500;">{{ doctor.full_name }}</td>
+                            <td><span class="badge" style="background-color: #f1f5f9;">{{ doctor.department_name
+                                    }}</span></td>
+                            <td>
+                                <a href="{{ url_for('doctor.view_profile', doctor_username=doctor.username) }}"
+                                    style="font-size: 0.9em; font-weight: 500;">View Profile & Book</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-
-
-
-<p> all Department </p>
-<table border="1">
-    <thead>
-        <tr>
-           
-           
-        </tr>
-    </thead>
-    <tbody>
-        {% for department in departments %}
-        <tr>
-            <td>{{ department.name }}</td>
-            <td> <a href="{{ url_for('patients.view_department', department_id=department.id) }}"> View Details </a> </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-
-
-
-
-<p> All Doctors </p>
-<table border="1">
-    <thead>
-        <tr>
-            <th>Doctor Name</th>
-            <th>Department</th>
-            <th>View Department</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for doctor in all_doctors %}
-        <tr>
-            <td>{{ doctor.full_name }}</td>
-            <td>{{ doctor.department_name }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-
-
-
-
-
-
-
-<p> Upcoming Appointments </p>
-<table border="1">
-    <thead>
-        <tr>
-            <th>Doctor</th>
-            <th>Appointment Slot</th>
-            <th>Status</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for appointment in appointments %}
-        <tr>
-            <td>{{ appointment.doctor_username }}</td>
-            <td>{{ (appointment.appointment_timeslot) }}</td>
-            <td>{{ appointment.status }}</td>
-            <td> <a href="{{ url_for('patients.cancel_appointment', appointment_id=appointment.id) }}"> Cancel Appointment </a> </td>   
-            
-
-        </tr>
-        {% endfor %}
-    </tbody>
-
-
-
-
+    </div>
+</div>
 
 {% endblock %}

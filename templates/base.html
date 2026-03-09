@@ -2,93 +2,180 @@
 <html lang="en">
 
 <head>
-       <meta charset="UTF-8">
-       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-       {% block title %}   <title> </title> {% endblock %}
-       <link rel="stylesheet" href="static/global.css">
-       {% block head %}{% endblock %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Hospital Management System{% endblock %}</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='global.css') }}">
+
+    <style>
+        /* Base Layout Styling */
+        .site-header {
+            background-color: var(--white);
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo span {
+            color: var(--dark-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+        }
+
+        .user-role-badge {
+            background-color: #e2e8f0;
+            color: #475569;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .site-main {
+            flex: 1;
+            /* Pushes footer to bottom */
+            padding: 2rem 0;
+        }
+
+        .site-footer {
+            background-color: var(--white);
+            color: #64748b;
+            text-align: center;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: auto;
+        }
+    </style>
+
+    {% block head %}{% endblock %}
 </head>
 
- 
-
 <body>
-       {% block navbar %}
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="/" class="brand-logo">
+                ➕ <span>Hospital Management System</span>
+            </a>
 
-              {% if current_user.role == 'admin' %}
-              <p> Admin: {{ current_user.username }} | <a href="{{ url_for('auth.logout') }}">Logout</a> </p>
-                     
+            <nav>
+                <ul class="nav-links">
+                    {% block navbar %}
+                    {% if session.get('role') %}
+                    {% if session.get('role') == 'admin' %}
+                    <li><a href="{{ url_for('admin.admin_dashboard', admin_username=session.get('current_user')) }}"
+                            class="nav-link">Dashboard</a></li>
+                    <li>
+                        <div class="user-info">
+                            <span class="user-role-badge">Admin</span>
+                            <span>{{ session.get('current_user') }}</span>
+                            <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary"
+                                style="padding: 0.4rem 1rem;">Logout</a>
+                        </div>
+                    </li>
+                    {% elif session.get('role') == 'doctor' %}
+                    <li><a href="{{ url_for('doctor.doctor_dashboard', doctor_username=session.get('username')) }}"
+                            class="nav-link">Dashboard</a></li>
+                    <li>
+                        <div class="user-info">
+                            <span class="user-role-badge">Doctor</span>
+                            <span>Dr. {{ session.get('username') }}</span>
+                            <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary"
+                                style="padding: 0.4rem 1rem;">Logout</a>
+                        </div>
+                    </li>
+                    {% elif session.get('role') == 'patient' %}
+                    <li><a href="{{ url_for('patients.patient_dashboard', patient_username=session.get('username')) }}"
+                            class="nav-link">Dashboard</a></li>
+                    <li>
+                        <div class="user-info">
+                            <span class="user-role-badge">Patient</span>
+                            <span>{{ session.get('username') }}</span>
+                            <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary"
+                                style="padding: 0.4rem 1rem;">Logout</a>
+                        </div>
+                    </li>
+                    {% endif %}
+                    {% else %}
+                    {# Default navbar for guests #}
+                    <li><a href="{{ url_for('auth.login') }}" class="nav-link">Login</a></li>
+                    <li><a href="{{ url_for('auth.register') }}" class="btn btn-primary">Register</a></li>
+                    {% endif %}
+                    {% endblock %}
+                </ul>
+            </nav>
+        </div>
+    </header>
 
-              {% elif current_user.role == 'doctor' %}
-              <p> Logged in as Dr. {{ current_user.username }} | <a href="{{ url_for('auth.logout') }}">Logout</a> </p>
-              
-                     
- 
-              {% elif current_user.role == 'patient' %}
-              <p> patient name {{ current_user.username }} | <a href="{{ url_for('auth.logout') }}">Logout</a> </p>
-                     
+    <!-- Flash Message Handler -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
 
+    <main class="site-main container">
+        {% block content %}
+        {% endblock %}
+    </main>
 
-              {% else %}
-                     {# Default navbar for guests #}
-                     <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Login</a></li>
-                     <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.register') }}">Register</a></li> 
-
-              {% endif %}
-       
-       {% endblock %}
-
-
-
-       <header>
-              <h1>Hospital Management System</h1>
-              
-       </header>
-
-
-
-       <!-- Flash Message Handler -->
-       {% with messages = get_flashed_messages(with_categories=true) %}
-              {% if messages %}
-                     <div class="flash-messages">
-                            {% for category, message in messages %}
-                                   <div class="alert alert-{{ category }}">{{ message }}</div>
-                            {% endfor %}
-                     </div>
-              {% endif %}
-       {% endwith %} 
-
-       
-
-
-       <main>
-              {% block content %}
-
-
-              {% endblock %}
-       </main>
-
-
-
-
-
-       <footer>
-              <p>&copy; 2024 Hospital Management System</p>
-       </footer>
-       
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Hospital Management System. All rights reserved.</p>
+        </div>
+    </footer>
 </body>
+
 </html>

@@ -1,187 +1,380 @@
 {% extends "base.html" %}
+{% block title %}Admin Dashboard | HMS{% endblock %}
 
+{% block head %}
+<style>
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-color);
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
 
+    .welcome-text h1 {
+        margin: 0;
+        color: var(--dark-color);
+        font-size: 2rem;
+    }
 
-{% block title %}Login{% endblock %}
+    .welcome-text p {
+        color: var(--secondary-color);
+        margin: 0.5rem 0 0 0;
+    }
 
+    .search-container {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        background: var(--white);
+        padding: 0.5rem;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
 
-{% block content %}  
+    .search-input {
+        padding: 0.6rem 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        outline: none;
+        width: 250px;
+        transition: border-color var(--transition);
+    }
 
-<h1>Admin Dashboard</h1>           
+    .search-input:focus {
+        border-color: var(--primary-color);
+    }
 
-<p> Welcome {{ current_user.username }} </p>     
+    .dashboard-section {
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: var(--box-shadow);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
 
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
 
+    .section-header h2 {
+        font-size: 1.25rem;
+        color: var(--dark-color);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
 
+    .data-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
 
+    .data-table th,
+    .data-table td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
 
+    .data-table th {
+        background-color: var(--light-color);
+        color: var(--secondary-color);
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+    }
 
-<form method="GET" action="{{ url_for('admin.admin_dashboard', admin_username=current_user.username) }}" class="d-flex mb-3">
+    .data-table tr:last-child td {
+        border-bottom: none;
+    }
 
-    {% if search_query %}
-        <!-- If search term exists, show it -->
-        <input type="text" name="search_query" 
-               class="form-control me-2"
-               placeholder="Search by username..."
-               value="{{ search_query }}">
-    {% else %}
-        <!-- Otherwise keep it empty -->
-        <input type="text" name="search_query" 
-               class="form-control me-2"
-               placeholder="Search by username...">
-    {% endif %}
+    .data-table tbody tr {
+        transition: background-color var(--transition);
+    }
 
-    <button class="btn btn-primary" type="submit">Search</button>
-</form>
+    .data-table tbody tr:hover {
+        background-color: #f8fafc;
+    }
 
+    .btn-action {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-block;
+        transition: all var(--transition);
+    }
 
+    .btn-edit {
+        background: #e0f2fe;
+        color: #0369a1;
+    }
 
+    .btn-edit:hover {
+        background: #bae6fd;
+    }
 
+    .btn-danger {
+        background: #fee2e2;
+        color: #991b1b;
+    }
 
-<p> registered doctors</p>  
-<a href="{{ url_for('admin.add_doctor') }}">Add Doctor</a>
+    .btn-danger:hover {
+        background: #fca5a5;
+    }
 
+    .btn-warning {
+        background: #fef3c7;
+        color: #92400e;
+    }
 
-<table>
-    <thead>
-        <tr>
-            <th>username...</th>
-            <th>Name</th>
-            <th>Specialization</th>
-            <th>Department</th>
-            <th>Experience</th>
-            <th>Description</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+    .btn-warning:hover {
+        background: #fde68a;
+    }
 
-    {% if doctors %}
+    .btn-success {
+        background: #dcfce7;
+        color: #166534;
+    }
 
+    .btn-success:hover {
+        background: #bbf7d0;
+    }
 
-    <tbody>
-        {% for doctor in doctors %}
-        <tr>
-            <td>{{ doctor.username }}</td>
-            <td> {{ doctor.full_name }}</td>
-            <td>{{ doctor.specialization }}</td>
-            <td>{{ doctor.department_name }}</td>
-            <td>{{ doctor.experience }}</td>
-            <td>{{ doctor.description }}</td>
-            <td>
-                <a href="{{ url_for('admin.edit_doctor', doctor_username=doctor.username) }}">Edit</a> |
-                {% if doctor.is_blacklisted %}
-                    <a href="{{ url_for('admin.unblacklist_doctor', doctor_username=doctor.username ) }}">Unblacklist</a> |
-                {% else %}
-                    <a href="{{ url_for('admin.blacklist_doctor', doctor_username=doctor.username) }}">Blacklist</a> |
-                {% endif %}
-                <a href="{{ url_for('admin.delete_doctor', doctor_username=doctor.username) }}">Delete</a>
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
+    .status-badge {
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        display: inline-block;
+    }
 
+    .status-active {
+        background-color: #dcfce7;
+        color: #166534;
+    }
 
-    {% else %}
-        <tbody>
-            <tr>
-                <td colspan="8">No doctors found.</td>
-            </tr>
-        </tbody>
-    {% endif %}
-</table>
+    .status-blacklisted {
+        background-color: #fee2e2;
+        color: #991b1b;
+    }
 
+    .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        color: var(--secondary-color);
+        font-style: italic;
+    }
 
-
-<p> registered patients</p>
-<table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Age</th>
-            <th>Gender</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-
-    {% if patients %}
-
-    <tbody>
-        {% for patient in patients %}
-        <tr>
-            <td>{{ patient.id }}</td>
-            <td> <a href="{{ url_for('patients.patient_history', patient_username = patient.username) }}" onclick="Patient History">{{ patient.username }}</a></td>
-            <td>{{ patient.age }}</td>
-            <td>{{ patient.gender }}</td>
-            <td>
-                <a href="{{ url_for('admin.edit_patient', patient_username = patient.username) }}">Edit</a> |
-                {% if patient.is_blacklisted %}
-                    <a href="{{ url_for('admin.unblacklist_patient', patient_username = patient.username) }}">Unblacklist</a> |
-                {% else %}
-                    <a href="{{ url_for('admin.blacklist_patient', patient_username = patient.username) }}">Blacklist</a> |
-                {% endif %}
-                <a href="{{ url_for('admin.delete_patient', patient_username = patient.username) }}">Delete</a>
-            </td>
-        </tr>
-        {% endfor %}
-    </tbody>
-
-
-    {% else %}
-        <tbody>
-            <tr>
-                <td colspan="5">No patients found.</td>
-            </tr>
-        </tbody>
-    {% endif %} 
-</table>
-
-
-
-
-<p> upcoming appointments</p>  
-<table>
-    <thead>
-        <tr>
-           
-            <th>Patient Name</th>
-            <th>Doctor Name</th>
-            <th>Date</th>
-            <th>Time</th>
-            <th>Status</th>
-        </tr>
-    </thead>
-    {% if all_appointments %}
-    <tbody>
-        {% for appointment in all_appointments %}
-        <tr>
-
-            <td>{{ appointment.patient_username }}</td>
-            <td>{{ appointment.doctor_username }}</td>
-            <td>{{ appointment.booking_time }}</td>
-            <td>{{ appointment.time }}</td>
-
-            <td>{{ appointment.reason_for_visit }}</td>
-        </tr>
-        {% endfor %}
-    </tbody>  
-    {% else %}
-    <tbody>
-        <tr>
-            <td colspan="5">No upcoming appointments found.</td>
-        </tr>
-    </tbody>
-    {% endif %} 
-</table>
-
-
-
-
-
-
-
-
-
-
+    .action-group {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+</style>
 {% endblock %}
 
+{% block content %}
+<div class="dashboard-header">
+    <div class="welcome-text">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, {{ current_user.username }}! Here is the system overview.</p>
+    </div>
+
+    <form method="GET" action="{{ url_for('admin.admin_dashboard', admin_username=current_user.username) }}"
+        class="search-container">
+        <input type="text" name="search_query" class="search-input" placeholder="Search users..."
+            value="{{ search_query if search_query else '' }}">
+        <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1.2rem;">Search</button>
+    </form>
+</div>
+
+<!-- Doctors Section -->
+<div class="dashboard-section">
+    <div class="section-header">
+        <h2>👨‍⚕️ Registered Doctors</h2>
+        <a href="{{ url_for('admin.add_doctor') }}" class="btn btn-primary" style="padding: 0.5rem 1rem;">+ Add
+            Doctor</a>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Department</th>
+                    <th>Experience</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            {% if doctors %}
+            <tbody>
+                {% for doctor in doctors %}
+                <tr>
+                    <td style="font-weight: 500;">{{ doctor.username }}</td>
+                    <td>{{ doctor.full_name }}</td>
+                    <td>{{ doctor.specialization }}</td>
+                    <td>{{ doctor.department_name }}</td>
+                    <td>{{ doctor.experience }} yrs</td>
+                    <td>
+                        {% if doctor.is_blacklisted %}
+                        <span class="status-badge status-blacklisted">Blacklisted</span>
+                        {% else %}
+                        <span class="status-badge status-active">Active</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="action-group">
+                            <a href="{{ url_for('admin.edit_doctor', doctor_username=doctor.username) }}"
+                                class="btn-action btn-edit">Edit</a>
+
+                            {% if doctor.is_blacklisted %}
+                            <a href="{{ url_for('admin.unblacklist_doctor', doctor_username=doctor.username) }}"
+                                class="btn-action btn-success">Unblacklist</a>
+                            {% else %}
+                            <a href="{{ url_for('admin.blacklist_doctor', doctor_username=doctor.username) }}"
+                                class="btn-action btn-warning">Blacklist</a>
+                            {% endif %}
+
+                            <a href="{{ url_for('admin.delete_doctor', doctor_username=doctor.username) }}"
+                                class="btn-action btn-danger"
+                                onclick="return confirm('Are you sure you want to delete this doctor?');">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            {% else %}
+            <tbody>
+                <tr>
+                    <td colspan="7" class="empty-state">No doctors found in the system.</td>
+                </tr>
+            </tbody>
+            {% endif %}
+        </table>
+    </div>
+</div>
+
+<!-- Patients Section -->
+<div class="dashboard-section">
+    <div class="section-header">
+        <h2>🧑‍🤝‍🧑 Registered Patients</h2>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            {% if patients %}
+            <tbody>
+                {% for patient in patients %}
+                <tr>
+                    <td>#{{ patient.id }}</td>
+                    <td style="font-weight: 500;">
+                        <a href="{{ url_for('patients.patient_history', patient_username=patient.username) }}"
+                            style="color: var(--primary-color); text-decoration: none;">
+                            {{ patient.username }}
+                        </a>
+                    </td>
+                    <td>{{ patient.age }}</td>
+                    <td>{{ patient.gender }}</td>
+                    <td>
+                        {% if patient.is_blacklisted %}
+                        <span class="status-badge status-blacklisted">Blacklisted</span>
+                        {% else %}
+                        <span class="status-badge status-active">Active</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="action-group">
+                            <a href="{{ url_for('admin.edit_patient', patient_username=patient.username) }}"
+                                class="btn-action btn-edit">Edit</a>
+
+                            {% if patient.is_blacklisted %}
+                            <a href="{{ url_for('admin.unblacklist_patient', patient_username=patient.username) }}"
+                                class="btn-action btn-success">Unblacklist</a>
+                            {% else %}
+                            <a href="{{ url_for('admin.blacklist_patient', patient_username=patient.username) }}"
+                                class="btn-action btn-warning">Blacklist</a>
+                            {% endif %}
+
+                            <a href="{{ url_for('admin.delete_patient', patient_username=patient.username) }}"
+                                class="btn-action btn-danger"
+                                onclick="return confirm('Are you sure you want to delete this patient?');">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            {% else %}
+            <tbody>
+                <tr>
+                    <td colspan="6" class="empty-state">No patients found in the system.</td>
+                </tr>
+            </tbody>
+            {% endif %}
+        </table>
+    </div>
+</div>
+
+<!-- Appointments Section -->
+<div class="dashboard-section">
+    <div class="section-header">
+        <h2>📅 Upcoming Appointments</h2>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Doctor Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Purpose / Reason</th>
+                </tr>
+            </thead>
+            {% if all_appointments %}
+            <tbody>
+                {% for appointment in all_appointments %}
+                <tr>
+                    <td style="font-weight: 500;">{{ appointment.patient_username }}</td>
+                    <td>Dr. {{ appointment.doctor_username }}</td>
+                    <td>{{ appointment.booking_time }}</td>
+                    <td><span class="status-badge status-active">{{ appointment.time }}</span></td>
+                    <td>{{ appointment.reason_for_visit }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            {% else %}
+            <tbody>
+                <tr>
+                    <td colspan="5" class="empty-state">No upcoming appointments found.</td>
+                </tr>
+            </tbody>
+            {% endif %}
+        </table>
+    </div>
+</div>
+{% endblock %}

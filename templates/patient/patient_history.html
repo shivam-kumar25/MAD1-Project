@@ -1,66 +1,173 @@
 {% extends "base.html" %}
 
-# for dictor and for patient 
+# for dictor and for patient
 {% if current_user.role == "doctor" %}
-
-{% set patient_in_focus = patient %} 
-
+{% set patient_in_focus = patient %}
 {% elif current_user.role == "patient" %}
-
-{% set patient_in_focus = current_user %} 
-
+{% set patient_in_focus = current_user %}
 {% endif %}
 
+{% block title %} Patient History | HMS {% endblock %}
 
-{% block title %} Patient History {% endblock %}
+{% block head %}
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-color);
+    }
 
-{% block content %}  
+    .info-card {
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: var(--box-shadow);
+        padding: 1.5rem;
+        margin-bottom: 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+    }
 
+    .info-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
 
+    .info-label {
+        font-size: 0.85rem;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+    }
 
+    .info-value {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--dark-color);
+    }
 
-<h2>Patient History</h2>
+    .history-card {
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: var(--box-shadow);
+        padding: 0;
+        overflow: hidden;
+    }
 
+    .history-card-header {
+        padding: 1.5rem;
+        background-color: #f8fafc;
+        border-bottom: 1px solid var(--border-color);
+        font-size: 1.25rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
 
-# Patient data 
-<br> Full Name : {{ patient_in_focus.full_name }} <br>
-<br> Email : {{ patient_in_focus.email }} <br>   
-<br> Age : {{ patient_in_focus.age }} <br>
-<br> Gender : {{ patient_in_focus.gender }} <br>
+    .table-container {
+        padding: 0;
+        overflow-x: auto;
+    }
 
+    .table-container table {
+        margin-bottom: 0;
+        box-shadow: none;
+        border-radius: 0;
+    }
+</style>
+{% endblock %}
 
-<table border="1">
-    <thead>
-        <tr>
-              <th>Visit Number</th> 
+{% block content %}
 
-            <th>Doctor name </th>
-            <th>Tests Conducted</th>
-            <th>Notes</th>
-            <th> Treatment </th>
-            <th>Prescriptions</th>
-            <th>Record Date</th>
-        </tr>
-    </thead>
-    <tbody>
-              {% for record in patient_medical_records %}
-              <tr>
-                  <td>{{ loop.index }}</td>
-                  <td>{{ record.doctor_username }}</td>
-                  <td>{{ record.tests_conducted }}</td>
-                  <td>{{ record.notes }}</td>
-                  <td>{{ record.treatment }}</td>
-                  <td>{{ record.prescriptions }}</td>
-                  <td>{{ record.record_date}}</td>
-              </tr>
-              {% endfor %}
-</tbody>
-</table>
+<div class="page-header">
+    <h2>Medical History</h2>
+    <div>
+        {% if doctor_username != "" %}
+        <a href="{{ url_for('doctor.doctor_dashboard', doctor_username=doctor_username ) }}" class="btn btn-secondary">←
+            Back to Doctor Dashboard</a>
+        {% elif current_user.role == "patient" %}
+        <a href="{{ url_for('patients.patient_dashboard', patient_username=current_user.username) }}"
+            class="btn btn-secondary">← Back to Dashboard</a>
+        {% endif %}
+    </div>
+</div>
 
+<div class="info-card">
+    <div class="info-item">
+        <span class="info-label">Patient Name</span>
+        <span class="info-value">{{ patient_in_focus.full_name }}</span>
+    </div>
+    <div class="info-item">
+        <span class="info-label">Email</span>
+        <span class="info-value">{{ patient_in_focus.email }}</span>
+    </div>
+    <div class="info-item">
+        <span class="info-label">Age</span>
+        <span class="info-value">{{ patient_in_focus.age }} Years</span>
+    </div>
+    <div class="info-item">
+        <span class="info-label">Gender</span>
+        <span class="info-value">{{ patient_in_focus.gender }}</span>
+    </div>
+</div>
 
-{% if doctor_username != "" %}
-<a href="{{ url_for('doctor.doctor_dashboard', doctor_username=doctor_username ) }}">Back to Doctor Dashboard</a>
-{% elif current_user.role == "patient" %}
-<a href="{{ url_for('patients.patient_dashboard', patient_username=current_user.username) }}">Back to Patient Dashboard</a>
-{% endif %}
+<div class="history-card">
+    <div class="history-card-header">
+        📋 Medical Records & Treatments
+    </div>
+
+    {% if patient_medical_records %}
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Visit #</th>
+                    <th>Doctor</th>
+                    <th>Tests Conducted</th>
+                    <th>Notes</th>
+                    <th>Treatment</th>
+                    <th>Prescriptions</th>
+                    <th>Record Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in patient_medical_records %}
+                <tr>
+                    <td><span style="background: #f1f5f9; padding: 4px 8px; border-radius: 4px; font-weight: 600;">{{
+                            loop.index }}</span></td>
+                    <td style="font-weight: 500;">Dr. {{ record.doctor_username }}</td>
+                    <td>{{ record.tests_conducted or '-' }}</td>
+                    <td style="color: #475569; font-size: 0.95rem;">{{ record.notes or '-' }}</td>
+                    <td>{{ record.treatment or '-' }}</td>
+                    <td>
+                        {% if record.prescriptions %}
+                        <span
+                            style="background: #e0e7ff; color: #4338ca; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 500;">{{
+                            record.prescriptions }}</span>
+                        {% else %}
+                        -
+                        {% endif %}
+                    </td>
+                    <td style="color: #64748b; font-size: 0.9rem;">
+                        <!-- Assume record.record_date is datetime, we can format in frontend or leave as string -->
+                        {{ record.record_date | string | truncate(10, true, '') }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="padding: 3rem; text-align: center; color: #64748b;">
+        <p style="font-size: 1.1rem;">No medical records found for this patient.</p>
+    </div>
+    {% endif %}
+</div>
+
 {% endblock %}

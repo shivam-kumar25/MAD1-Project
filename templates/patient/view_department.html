@@ -1,28 +1,112 @@
 {% extends "base.html" %}
-{% block title %} Department Details {% endblock %}
+{% block title %}{{ department.name }} | Department Details{% endblock %}
+
+{% block head %}
+<style>
+    .page-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .dept-card {
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: var(--box-shadow);
+        padding: 2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .dept-title {
+        color: var(--primary-color);
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .dept-desc {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #475569;
+    }
+
+    .doctor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .doctor-card {
+        background: var(--white);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 1.5rem;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .doctor-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--box-shadow);
+        border-color: #bae6fd;
+    }
+
+    .doctor-name {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .doctor-spec {
+        color: var(--primary-color);
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}
 
 {% block content %}
 
+<div class="page-header">
+    <a href="{{ url_for('patients.patient_dashboard', patient_username=current_user.username) }}"
+        style="display: inline-block; margin-bottom: 1rem;">← Back to Dashboard</a>
+    <h2>Department Details</h2>
+</div>
 
+<div class="dept-card">
+    <div class="dept-title">
+        🏥 {{ department.name }}
+    </div>
+    <div class="dept-desc">
+        {{ department.description }}
+    </div>
+</div>
 
+<h3 style="margin-bottom: 1.5rem;">👨‍⚕️ Doctors in this Department</h3>
 
-<h2>Department Details // overview</h2>
-<p> Department Name: {{ department.name }} </p>
-
-<p> Description: {{ department.description }} </p>
-
-
-
-<h2> Doctors in this Department: </h2>
-
-<ul>
+{% if doctors %}
+<div class="doctor-grid">
     {% for doctor in doctors %}
-        <li>{{ doctor.username }} - {{ doctor.specialization }}     -  <a href="{{ url_for('doctor.view_profile', doctor_username=doctor.username) }}">view profile</a></li> 
+    <div class="doctor-card">
+        <div>
+            <div class="doctor-name">Dr. {{ doctor.username }}</div>
+            <div class="doctor-spec">{{ doctor.specialization }}</div>
+        </div>
+        <a href="{{ url_for('doctor.view_profile', doctor_username=doctor.username) }}" class="btn btn-primary"
+            style="text-align: center; width: 100%;">View Profile & Book</a>
+    </div>
     {% endfor %}
-</ul>
-
-
-
-
+</div>
+{% else %}
+<div class="dept-card" style="text-align: center; color: #64748b;">
+    <p>No doctors are currently available in this department.</p>
+</div>
+{% endif %}
 
 {% endblock %}

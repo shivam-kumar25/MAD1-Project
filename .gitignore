@@ -1,12 +1,29 @@
-
-*.db
+# Byte-compiled / optimized / DLL files
 __pycache__/
-/instance
+*.py[cod]
+*$py.class
 
+# Virtual Environments
+venv/
+.venv/
+env/
 
+# Flask instance folder (contains secrets/local db)
+/instance/
 
+# Databases
+*.db
+*.sqlite3
 
+# Environment variables
+.env
+.flaskenv
 
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
 
-
-
+# OS generated files
+.DS_Store
+Thumbs.db

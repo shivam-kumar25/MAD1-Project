@@ -1,21 +1,102 @@
 {% extends "base.html" %}
-{% block title %} Book Appointment {% endblock %}
+{% block title %}Book Appointment | Hospital Management System{% endblock %}
+
+{% block head %}
+<style>
+    .booking-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+
+    .booking-card {
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: var(--box-shadow);
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .booking-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .booking-header h2 {
+        font-size: 1.5rem;
+        color: var(--dark-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .booking-header p {
+        color: #64748b;
+    }
+
+    .doctor-badge {
+        display: inline-block;
+        background-color: #f1f5f9;
+        color: var(--primary-color);
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .payment-notice {
+        background-color: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-radius: 8px;
+        padding: 1rem;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: #475569;
+        font-size: 0.95rem;
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<h2>Book Appointment with Dr. {{ doctor.full_name }}</h2>
 
-<form method="post" action="{{ url_for('patients.book_appointment_confirm', doctor_username=doctor.username) }}">
-       <label for="slot">Slot Selected </label>
-       <input type="text" id="selected_slot" name="selected_slot" value="{{ selected_slot }}" readonly>
+<div class="booking-wrapper">
+    <div class="booking-card">
+        <a href="javascript:history.back()" style="display:inline-block; margin-bottom: 1rem; font-size: 0.9rem;">←
+            Back</a>
 
-       <label for="reason">Reason for Visit:</label>
-       <input type="text" id="reason" name="reason" required>
+        <div class="booking-header">
+            <h2>Confirm Appointment</h2>
+            <div class="doctor-badge">👨‍⚕️ Dr. {{ doctor.full_name }}</div>
+        </div>
 
+        <form method="post"
+            action="{{ url_for('patients.book_appointment_confirm', doctor_username=doctor.username) }}">
 
+            <div class="form-group">
+                <label for="selected_slot">Selected Time Slot</label>
+                <!-- Replacing underscore for basic display styling -->
+                <input type="text" id="selected_slot" name="selected_slot" value="{{ selected_slot }}" readonly
+                    style="background-color: #f8fafc; cursor: not-allowed; color: #475569; font-weight: 600;">
+            </div>
 
-    <P> make payment </P>
+            <div class="form-group">
+                <label for="reason">Reason for Visit</label>
+                <textarea id="reason" name="reason" rows="3"
+                    placeholder="Briefly describe your symptoms or reason for visit..." required></textarea>
+            </div>
 
-    <button type="submit">Book Appointment</button>
-</form>
+            <div class="payment-notice">
+                💳 <strong>Payment Details</strong><br>
+                Payment will be collected at the hospital desk.
+            </div>
+
+            <button type="submit" class="btn btn-primary"
+                style="width: 100%; padding: 0.875rem; font-size: 1.05rem;">Confirm & Book Appointment</button>
+        </form>
+    </div>
+</div>
 
 {% endblock %}

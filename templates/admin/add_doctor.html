@@ -1,49 +1,146 @@
-{%  extends  "base.html"  %}
+{% extends "base.html" %}
+{% block title %}Add Doctor | HMS{% endblock %}
 
+{% block head %}
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 2rem auto;
+        background: var(--white);
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: var(--box-shadow);
+    }
 
+    .form-container h1 {
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        color: var(--dark-color);
+        font-size: 1.75rem;
+        text-align: center;
+        border-bottom: 2px solid var(--border-color);
+        padding-bottom: 1rem;
+    }
 
-{% block title %}Add Doctor{% endblock %}
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        color: var(--dark-color);
+    }
+
+    .form-group p {
+        font-size: 0.8rem;
+        color: var(--secondary-color);
+        margin: -0.25rem 0 0.5rem 0;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 1rem;
+        transition: border-color var(--transition);
+        font-family: inherit;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 0.85rem;
+        font-size: 1rem;
+        border-radius: 6px;
+        margin-top: 1rem;
+    }
+
+    .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 1.5rem;
+        color: var(--secondary-color);
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+    .back-link:hover {
+        color: var(--primary-color);
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
 
 {% block content %}
+<div class="form-container">
+    <h1>Add New Doctor</h1>
 
+    <form method="POST">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <p>Unique identifier for the doctor's account</p>
+            <input type="text" id="username" name="username" class="form-control" required>
+        </div>
 
-<h1>Add Doctor</h1>
+        <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <p>Doctor's complete professional name</p>
+            <input type="text" id="full_name" name="full_name" class="form-control" required>
+        </div>
 
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <p>Contact email for the doctor</p>
+            <input type="email" id="email" name="email" class="form-control" required>
+        </div>
 
+        <div class="form-group">
+            <label for="password">Password</label>
+            <p>Temporary password for initial login</p>
+            <input type="password" id="password" name="password" class="form-control" required>
+        </div>
 
-<form method="POST">
-    <label for="username">Username:</label> <p> new doctor username </p>
-    <input type="text" id="username" name="username" required>
+        <div class="form-group">
+            <label for="specialization">Specialization</label>
+            <p>Medical specialty (e.g., Cardiologist)</p>
+            <input type="text" id="specialization" name="specialization" class="form-control" required>
+        </div>
 
-    <label for="full_name">Full Name:</label> <p> new doctor full name </p>
-    <input type="text" id="full_name" name="full_name" required>
+        <div class="form-group">
+            <label for="department_name">Department Name</label>
+            <p>Assigned hospital department</p>
+            <input type="text" id="department_name" name="department_name" class="form-control" required>
+        </div>
 
-    <label for="email">Email:</label> <p> new doctor email </p>
-    <input type="email" id="email" name="email" required>
+        <div class="form-group">
+            <label for="experience">Experience (Years)</label>
+            <p>Years of medical experience</p>
+            <input type="text" id="experience" name="experience" class="form-control" required>
+        </div>
 
-    <label for="password">Password:</label> <p> new doctor password </p>
-    <input type="password" id="password" name="password" required>
+        <div class="form-group">
+            <label for="description">Professional Description</label>
+            <p>Brief biography and qualifications</p>
+            <textarea id="description" name="description" class="form-control" required></textarea>
+        </div>
 
-    <label for="specialization">Specialization:</label> <p> new doctor specialization </p>
-    <input type="text" id="specialization" name="specialization" required>
+        <button type="submit" class="btn btn-primary btn-submit">Add Doctor</button>
+    </form>
 
-    <label for="department_name">Department Name:</label> <p> new doctor department name </p>
-    <input type="text" id="department_name" name="department_name" required>
-
-    <label for="experience">Experience:</label> <p> new doctor experience </p>
-    <input type="text" id="experience" name="experience" required>
-
-    <label for="description">Description:</label> <p> new doctor description </p>
-    <textarea id="description" name="description" required></textarea>
-
-    <input type="submit" value="Add Doctor">
-
-    
-</form>
-
-
-
-
-
-
+    <a href="{{ url_for('admin.admin_dashboard', admin_username=session.get('current_user')) }}"
+        class="back-link">&larr; Back to Dashboard</a>
+</div>
 {% endblock %}
