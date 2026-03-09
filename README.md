@@ -14,6 +14,8 @@ Here are a few screenshots showing the application in action:
 
 ![Doctor profile and appointment booking interface](readme-images/image3.png)
 
+![Availability Schedule](readme-images/image4.png)
+
 ## ✨ What can it do?
 
 ### 🩺 For Patients
